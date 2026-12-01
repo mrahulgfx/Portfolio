@@ -22,7 +22,7 @@
   --ink: var(--teal);
   --ink-2: #2b4b60;
   --muted: #587081;
-  --faint: #7f909b;
+  --faint: #5c6e7a;
   --line: #d9d6cb;
   --line-strong: #bcc0b9;
   --accent: var(--lime);
@@ -49,7 +49,7 @@
   --ink: var(--pearl);
   --ink-2: #c8d3d6;
   --muted: #94a9b4;
-  --faint: #7390a0;
+  --faint: #91a7b3;
   --line: rgba(242, 240, 233, 0.12);
   --line-strong: rgba(242, 240, 233, 0.24);
   --accent-strong: var(--lime);
