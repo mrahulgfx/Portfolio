@@ -380,7 +380,9 @@ export const githubDisplayNames: Record<string, string> = {
  * badge is hidden so the GitHub section never advertises a dead link.
  * Remove a name once its deployment is back up.
  */
-export const githubOfflineHomepages = new Set<string>(["lumina", "SupportIQ"]);
+// Pharvia's demo returns 200 but shows "Application error" (checked 2026-12-01);
+// Portfolio's homepage field still points at the dead resume-2024-portfolio URL.
+export const githubOfflineHomepages = new Set<string>(["lumina", "SupportIQ", "Pharvia", "Portfolio"]);
 
 export const contact = {
   title: "Let's build something useful.",
