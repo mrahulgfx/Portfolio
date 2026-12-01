@@ -55,7 +55,7 @@ export default function HeroVisual() {
     return () => observer.disconnect();
   }, []);
   return <div ref={host} className="pointer-events-none absolute inset-0" aria-hidden>
-    {!ready && <Image src="/hero-full-stack.png" alt="" fill priority sizes="(min-width: 640px) 560px, 100vw" className="object-contain"
+    {!ready && <Image src="/hero-full-stack.png" alt="" fill priority sizes="(min-width: 640px) 560px, 80vw" className="object-contain"
       style={{ maskImage: "radial-gradient(ellipse at center, black 58%, transparent 73%)" }} />}
     {supported && <SceneBoundary onError={onError}><StackScene quality={quality} reduced={reduced} active={active} onReady={onReady} /></SceneBoundary>}
   </div>;
