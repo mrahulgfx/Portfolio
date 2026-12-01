@@ -182,7 +182,7 @@ export const caseStudies: CaseStudy[] = [
     links: [
       // Live Demo removed: the deployment errors on load (see lib/data.ts).
       // TODO: restore { label: "Live Demo", href: "https://pharmacy-app-six.vercel.app" } once fixed.
-      { label: "Source Code", href: "https://github.com/mrahulsit/Pharmacy-App" },
+      { label: "Source Code", href: "https://github.com/mrahulsit/Pharvia" },
     ],
   },
   {
@@ -371,7 +371,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     links: [
       // TODO: add { label: "Live Demo", href: ... } once the deployment is back up.
-      { label: "Source Code", href: "https://github.com/mrahulsit/GeminiClone" },
+      { label: "Source Code", href: "https://github.com/mrahulsit/lumina" },
     ],
   },
   {

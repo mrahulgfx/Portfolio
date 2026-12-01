@@ -217,7 +217,7 @@ export const projects: Project[] = [
       { label: "JWT" },
     ],
     actions: [
-      { label: "Source", href: "https://github.com/mrahulsit/Pharmacy-App", primary: true },
+      { label: "Source", href: "https://github.com/mrahulsit/Pharvia", primary: true },
     ],
     caseStudy: "pharmacy",
     // Real screenshot, taken from the repo's client running locally (2026-11-09).
@@ -267,7 +267,7 @@ export const projects: Project[] = [
       { label: "TypeScript" },
     ],
     actions: [
-      { label: "Source", href: "https://github.com/mrahulsit/GeminiClone", primary: true },
+      { label: "Source", href: "https://github.com/mrahulsit/lumina", primary: true },
     ],
     caseStudy: "lumina",
     // Real screenshot of the landing page, taken from the repo running locally (2026-11-09).
@@ -372,9 +372,9 @@ export const writing = {
  * TODO: review names and copy for the repositories that should appear.
  */
 export const githubRepoDescriptions: Record<string, string> = {
-  "Pharmacy-App":
+  Pharvia:
     "Online pharmacy storefront with catalog, cart, pincode serviceability and JWT auth.",
-  GeminiClone:
+  lumina:
     "Full-stack Gemini chat assistant with streaming, saved chats and web search.",
   Hourweft:
     "Work-log and timesheet app with day/week/month views and Excel/PDF import and export.",
@@ -387,8 +387,8 @@ export const githubRepoDescriptions: Record<string, string> = {
  * is still shown underneath, since that's what the link opens).
  */
 export const githubDisplayNames: Record<string, string> = {
-  "Pharmacy-App": "MediCart",
-  GeminiClone: "Lumina",
+  Pharvia: "MediCart",
+  lumina: "Lumina",
 };
 
 /**
@@ -396,7 +396,7 @@ export const githubDisplayNames: Record<string, string> = {
  * badge is hidden so the GitHub section never advertises a dead link.
  * Remove a name once its deployment is back up.
  */
-export const githubOfflineHomepages = new Set<string>(["GeminiClone", "Pharmacy-App", "SupportIQ"]);
+export const githubOfflineHomepages = new Set<string>(["lumina", "SupportIQ"]);
 
 export const contact = {
   title: "Let's build something useful.",

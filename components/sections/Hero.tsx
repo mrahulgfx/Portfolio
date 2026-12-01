@@ -7,11 +7,10 @@ import { motion, useReducedMotion } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { FiArrowDownRight, FiArrowUpRight } from "react-icons/fi";
-import { experience, profile, projects } from "@/lib/data";
+import { experience, profile } from "@/lib/data";
 import { TECH_ICONS } from "@/lib/techIcons";
 import StaggerText from "@/components/vengeance/StaggerText";
 import FlipFadeText from "@/components/vengeance/FlipFadeText";
-import StatsCounter from "@/components/vengeance/StatsCounter";
 import LogoSlider from "@/components/vengeance/LogoSlider";
 import HeroVisual from "./HeroVisual";
 
@@ -63,7 +62,6 @@ export default function Hero() {
     transition: { duration: 0.6, delay, ease: "easeOut" as const },
   });
 
-  const shipped = projects.filter((p) => p.status === "live").length;
   const titlesHeld = experience[0]?.progression?.length ?? 1;
 
   return (
@@ -176,15 +174,9 @@ export default function Hero() {
             <div className="shell">
               <dl className="grid grid-cols-2 gap-px bg-line lg:grid-cols-4">
                 {[
-                  {
-                    k: <StatsCounter value={Number(profile.experienceYears)} decimals={1} suffix=" yrs" />,
-                    v: "Professional experience",
-                  },
-                  {
-                    k: <StatsCounter value={titlesHeld} />,
-                    v: `Roles at ${experience[0]?.org.split(" ")[0] ?? "work"}`,
-                  },
-                  { k: <StatsCounter value={shipped} />, v: "Products shipped" },
+                  { k: `${profile.experienceYears} yrs`, v: "Professional experience" },
+                  { k: titlesHeld, v: `Roles at ${experience[0]?.org.split(" ")[0] ?? "work"}` },
+                  { k: 2, v: "Enterprise platforms" },
                   { k: "Now", v: "Available to join" },
                 ].map((s, i) => (
                   <div
