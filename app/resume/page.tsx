@@ -7,6 +7,7 @@ import { education, experience, profile } from "@/lib/data";
 export const metadata: Metadata = {
   title: "Rahul Mishra — Software Engineer · Résumé",
   description: "Rahul Mishra — Software Engineer / Full Stack Developer résumé.",
+  alternates: { canonical: "/resume" },
   robots: { index: true, follow: true },
 };
 
@@ -151,7 +152,7 @@ export default function ResumePage() {
         <div className="resume-item">
           <div className="top">
             <div>
-              <h3>MediCart — Online pharmacy storefront</h3>
+              <h3>Pharvia — Online pharmacy storefront</h3>
             </div>
           </div>
           <ul>

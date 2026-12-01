@@ -109,7 +109,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "pharmacy",
-    title: "MediCart",
+    title: "Pharvia",
     subtitle: "Online pharmacy storefront",
     status: "Shipped",
     tech: ["React", "Node.js", "Express", "MongoDB", "JWT", "Vercel"],

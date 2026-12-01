@@ -32,7 +32,6 @@ export default function CommandPalette() {
       { label: "Go to Projects", run: goto("#projects") },
       { label: "Go to Skills", run: goto("#skills") },
       { label: "Go to GitHub", run: goto("#github") },
-      { label: "Go to Writing", run: goto("#writing") },
       { label: "Go to Contact", run: goto("#contact") },
       {
         label: "Download résumé",

@@ -29,7 +29,6 @@ export const profile = {
 export const navLinks = [
   { label: "Work", href: "/#experience" },
   { label: "Projects", href: "/#projects" },
-  { label: "Writing", href: "/#writing" },
   { label: "Contact", href: "/#contact" },
 ] as const;
 
@@ -269,7 +268,7 @@ export const projects: Project[] = [
     id: "pharmacy",
     // Course capstone: kept on /projects under "Earlier work", off the homepage.
     archived: true,
-    title: "MediCart",
+    title: "Pharvia",
     subtitle: "Online pharmacy storefront",
     desc: "Category-driven pharmacy platform with medicine catalog, cart management via React Context, pincode serviceability check, and JWT-secured authentication.",
     status: "live",
@@ -362,9 +361,7 @@ export const githubRepoDescriptions: Record<string, string> = {
  * Product names shown in place of raw GitHub repository names (the repo name
  * is still shown underneath, since that's what the link opens).
  */
-export const githubDisplayNames: Record<string, string> = {
-  Pharvia: "MediCart",
-};
+export const githubDisplayNames: Record<string, string> = {};
 
 /**
  * Repos whose GitHub "homepage" deployment is currently offline. Their "Live"
