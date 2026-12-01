@@ -1,7 +1,6 @@
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
-import CommandPalette from "@/components/CommandPalette";
-import EasterEgg from "@/components/EasterEgg";
+import IdleExtras from "@/components/IdleExtras";
 import SectionLinks from "@/components/layout/SectionLinks";
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
@@ -10,8 +9,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <Header />
       <main id="main">{children}</main>
       <Footer />
-      <CommandPalette />
-      <EasterEgg />
+      <IdleExtras />
       <SectionLinks />
     </>
   );

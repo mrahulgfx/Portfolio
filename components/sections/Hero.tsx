@@ -4,8 +4,6 @@ import { PiStarFourFill } from "react-icons/pi";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { FiArrowDownRight, FiArrowUpRight } from "react-icons/fi";
 import { experience, profile } from "@/lib/data";
 import { TECH_ICONS } from "@/lib/techIcons";
@@ -13,8 +11,6 @@ import StaggerText from "@/components/vengeance/StaggerText";
 import FlipFadeText from "@/components/vengeance/FlipFadeText";
 import LogoSlider from "@/components/vengeance/LogoSlider";
 import HeroVisual from "./HeroVisual";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const ROLES = ["full-stack products", "REST APIs & backends", "AI-powered features", "enterprise platforms"];
 
@@ -42,18 +38,29 @@ export default function Hero() {
   const reduce = useReducedMotion();
   const time = useIST();
 
-  /* GSAP: the giant name slides left and the stack sinks as the hero scrolls away. */
+  /* GSAP: the giant name slides left and the stack sinks as the hero scrolls away.
+     Loaded on demand so phones never download it.
+     shortcut: a window widened past 1024px after load gets no parallax until reload. */
   useEffect(() => {
-    if (reduce) return;
+    if (reduce || !window.matchMedia("(min-width: 1024px)").matches) return;
     const hero = heroRef.current;
     if (!hero) return;
-    const mm = gsap.matchMedia();
-    mm.add("(min-width: 1024px)", () => {
-      const st = { trigger: hero, start: "top top", end: "bottom top", scrub: true };
-      if (nameRef.current) gsap.to(nameRef.current, { xPercent: -6, ease: "none", scrollTrigger: st });
-      if (visualRef.current) gsap.to(visualRef.current, { y: 50, ease: "none", scrollTrigger: st });
+    let mm: gsap.MatchMedia | undefined;
+    let cancelled = false;
+    Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(([{ default: gsap }, { ScrollTrigger }]) => {
+      if (cancelled) return;
+      gsap.registerPlugin(ScrollTrigger);
+      mm = gsap.matchMedia();
+      mm.add("(min-width: 1024px)", () => {
+        const st = { trigger: hero, start: "top top", end: "bottom top", scrub: true };
+        if (nameRef.current) gsap.to(nameRef.current, { xPercent: -6, ease: "none", scrollTrigger: st });
+        if (visualRef.current) gsap.to(visualRef.current, { y: 50, ease: "none", scrollTrigger: st });
+      });
     });
-    return () => mm.revert();
+    return () => {
+      cancelled = true;
+      mm?.revert();
+    };
   }, [reduce]);
 
   const fade = (delay: number) => ({
