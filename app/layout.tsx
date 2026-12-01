@@ -4,10 +4,12 @@ import "./globals.css";
 import { ToastProvider } from "@/lib/toast";
 import { profile } from "@/lib/data";
 
+// Fonts aren't preloaded: text paints in size-matched fallbacks first, keeping early bandwidth for the page itself.
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
   display: "swap",
+  preload: false,
 });
 
 const grotesk = Space_Grotesk({
@@ -15,6 +17,7 @@ const grotesk = Space_Grotesk({
   weight: ["400", "500", "600", "700"],
   variable: "--font-grotesk",
   display: "swap",
+  preload: false,
 });
 
 const jbmono = JetBrains_Mono({
@@ -22,6 +25,7 @@ const jbmono = JetBrains_Mono({
   weight: ["400", "500"],
   variable: "--font-jbmono",
   display: "swap",
+  preload: false,
 });
 
 const title = `${profile.name} — Full-Stack Software Engineer`;
