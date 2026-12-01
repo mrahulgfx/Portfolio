@@ -151,6 +151,7 @@ export default function Hero() {
                     </Link>
                     <Link
                       href="/resume"
+                      prefetch={false}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 rounded-full border border-line-strong px-6 py-3 text-[15px] font-[600] text-ink transition-colors duration-200 hover:border-lime hover:text-lime"

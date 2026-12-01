@@ -261,6 +261,7 @@ export default function Header() {
             </a>
             <Link
               href="/resume"
+              prefetch={false}
               target="_blank"
               rel="noopener noreferrer"
               className="hidden h-10 items-center gap-1.5 rounded-full border border-line px-4 text-[13.5px] font-[600] text-pearl transition-colors duration-200 hover:border-lime hover:text-lime md:inline-flex"
@@ -340,6 +341,7 @@ export default function Header() {
             </nav>
             <Link
               href="/resume"
+              prefetch={false}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMenuOpen(false)}

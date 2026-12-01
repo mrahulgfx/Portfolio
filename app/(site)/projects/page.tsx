@@ -203,6 +203,7 @@ export default async function ProjectsPage({
           </Link>
           <Link
             href="/resume"
+            prefetch={false}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-full border border-line-strong px-[16px] py-2 text-[13px] font-[650] text-ink transition-all hover:border-ink"

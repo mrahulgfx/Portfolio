@@ -65,6 +65,7 @@ function AtAGlance() {
       {/* Action */}
       <Link
         href="/resume"
+        prefetch={false}
         target="_blank"
         rel="noopener noreferrer"
         className="group flex items-center justify-between border-t border-line px-6 py-4 text-[13.5px] font-[650] text-ink transition-colors duration-200 hover:bg-lime hover:text-teal focus-visible:bg-lime focus-visible:text-teal focus-visible:outline-none"
