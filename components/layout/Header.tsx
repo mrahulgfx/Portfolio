@@ -260,6 +260,15 @@ export default function Header() {
               <Linkedin size={15} />
             </a>
             <Link
+              href="/resume"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden h-10 items-center gap-1.5 rounded-full border border-line px-4 text-[13.5px] font-[600] text-pearl transition-colors duration-200 hover:border-lime hover:text-lime md:inline-flex"
+            >
+              Résumé
+              <span className="sr-only">(opens in a new tab)</span>
+            </Link>
+            <Link
               href="/#contact"
               className="group inline-flex h-10 items-center gap-1.5 rounded-full bg-lime px-4 text-[13.5px] font-[650] text-teal transition-transform duration-200 hover:-translate-y-0.5"
             >

@@ -16,6 +16,9 @@ import Tag from "@/components/ui/Tag";
 import { Reveal } from "@/components/ui/Reveal";
 import { projects, type Project } from "@/lib/data";
 
+// The homepage shows current work only; archived projects live on /projects.
+const current = projects.filter((p) => !p.archived);
+
 /* ---------- inline mockup screens ---------- */
 function CinePulseScreen() {
   return (
@@ -330,7 +333,7 @@ function ProjectIndex() {
   return (
     <div onMouseMove={canHover ? onMove : undefined} onMouseLeave={() => setHovered(null)}>
       <ol className="m-0 list-none border-b border-line p-0">
-        {projects.map((p, i) => {
+        {current.map((p, i) => {
           const href = primaryHref(p);
           const external = href.startsWith("http");
           return (
@@ -345,8 +348,12 @@ function ProjectIndex() {
                   className="absolute inset-x-[-12px] inset-y-0 -z-10 origin-bottom scale-y-0 rounded-[18px] bg-lime transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] lg:group-hover:scale-y-100"
                 />
 
-                {/* Inline screenshot on touch / small screens */}
-                <ProjectScreen project={p} compact className="rounded-[18px] border border-line lg:hidden" />
+                {/* Hidden only where the cursor preview exists (fine pointer, ≥1024px); touch tablets keep it. */}
+                <ProjectScreen
+                  project={p}
+                  compact
+                  className="rounded-[18px] border border-line lg:col-span-full [@media(hover:hover)_and_(pointer:fine)_and_(min-width:1024px)]:hidden"
+                />
 
                 <span className="kicker tabular-nums text-faint transition-colors duration-300 lg:group-hover:text-teal/60">
                   {String(i + 1).padStart(2, "0")}
@@ -411,13 +418,13 @@ function ProjectIndex() {
           >
             <AnimatePresence mode="popLayout" initial={false}>
               <motion.div
-                key={projects[hovered].id}
+                key={current[hovered].id}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -20 }}
                 transition={{ duration: 0.25 }}
               >
-                <ProjectScreen project={projects[hovered]} compact className="!p-3" />
+                <ProjectScreen project={current[hovered]} compact className="!p-3" />
               </motion.div>
             </AnimatePresence>
           </motion.div>
@@ -428,14 +435,14 @@ function ProjectIndex() {
 }
 
 export default function Projects() {
-  const live = projects.filter((p) => p.status === "live").length;
-  const design = projects.filter((p) => p.status === "design").length;
+  const live = current.filter((p) => p.status === "live").length;
+  const design = current.filter((p) => p.status === "design").length;
   return (
     <section id="projects" className="px-3 sm:px-4">
       <div className="band-dark topo-dark relative overflow-hidden rounded-[28px] py-24 max-sm:py-16 sm:rounded-[36px]">
         <div className="shell relative">
           <SectionHead
-            index="03"
+            index="02"
             label="Projects"
             meta={`${live} shipped${design ? ` · ${design} in design` : ""}`}
             title="Things I've engineered."

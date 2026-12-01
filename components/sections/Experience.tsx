@@ -85,7 +85,7 @@ export default function Experience() {
     <section id="experience" className="py-24 max-sm:py-16">
       <div className="shell">
         <SectionHead
-          index="02"
+          index="01"
           label="Experience"
           meta={
             <span className="inline-flex items-center gap-1.5">

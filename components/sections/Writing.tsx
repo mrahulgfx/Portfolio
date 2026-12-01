@@ -9,7 +9,7 @@ export default function Writing() {
     <section id="writing" className="pb-24 max-sm:pb-16">
       <div className="shell">
         <SectionHead
-          index="06"
+          index="05"
           label="Writing"
           meta="Essays & research"
           title="Reading, writing, shipping."

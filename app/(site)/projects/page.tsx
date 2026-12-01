@@ -9,7 +9,7 @@ import {
   StatusBadge,
   TechList,
 } from "@/components/sections/Projects";
-import { projects } from "@/lib/data";
+import { projects, type Project } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Projects · Rahul Mishra",
@@ -45,8 +45,44 @@ export default async function ProjectsPage({
     active === "all"
       ? projects
       : projects.filter((p) => p.status === active);
+  const current = listed.filter((p) => !p.archived);
+  const earlier = listed.filter((p) => p.archived);
   const featured = projects[0];
   const designCount = projects.filter((p) => p.status === "design").length;
+
+  const card = (p: Project) => (
+    <article
+      key={p.id}
+      className="group flex flex-col overflow-hidden rounded-[18px] border border-line bg-elev transition-colors duration-300 hover:border-line-strong"
+    >
+      <ProjectScreen project={p} compact className="border-b border-line" />
+      <div className="flex flex-1 flex-col p-6 sm:p-7">
+        <div className="mb-5 flex items-center justify-between gap-4">
+          <span className="font-ui text-[10.5px] font-[650] uppercase tracking-[0.16em] text-faint">
+            {String(projects.indexOf(p) + 1).padStart(2, "0")} — {p.title}
+          </span>
+          <StatusBadge project={p} />
+        </div>
+
+        <h3 className="mb-1.5 font-display text-[27px] font-medium leading-tight tracking-[-0.02em] text-ink">
+          {p.subtitle}
+        </h3>
+        <p className="mb-5 line-clamp-3 text-[14px] leading-relaxed text-ink-2">
+          {p.desc}
+        </p>
+
+        <TechList tech={p.tech} className="mb-5" />
+
+        {p.note && (
+          <p className="mb-5 mt-auto font-ui text-[10.5px] font-[600] uppercase tracking-[0.14em] text-faint">
+            {p.note}
+          </p>
+        )}
+
+        <ActionRow project={p} className={p.note ? "" : "mt-auto"} />
+      </div>
+    </article>
+  );
 
   return (
     <div className="py-[92px] max-sm:pt-16 pb-[60px]">
@@ -140,46 +176,22 @@ export default async function ProjectsPage({
         {/* Grid */}
         <div
           className={`mt-[60px] grid gap-6 lg:grid-cols-2 ${
-            listed.length === 0 ? "min-h-[300px] items-center justify-center" : ""
+            current.length === 0 ? "min-h-[300px] items-center justify-center" : ""
           }`}
         >
-          {listed.map((p) => {
-            if (active === "all" && p.id === featured.id) return null;
-            return (
-              <article
-                key={p.id}
-                className="group flex flex-col overflow-hidden rounded-[18px] border border-line bg-elev transition-colors duration-300 hover:border-line-strong"
-              >
-                <ProjectScreen project={p} compact className="border-b border-line" />
-                <div className="flex flex-1 flex-col p-6 sm:p-7">
-                  <div className="mb-5 flex items-center justify-between gap-4">
-                    <span className="font-ui text-[10.5px] font-[650] uppercase tracking-[0.16em] text-faint">
-                      {String(projects.indexOf(p) + 1).padStart(2, "0")} — {p.title}
-                    </span>
-                    <StatusBadge project={p} />
-                  </div>
-
-                  <h3 className="mb-1.5 font-display text-[27px] font-medium leading-tight tracking-[-0.02em] text-ink">
-                    {p.subtitle}
-                  </h3>
-                  <p className="mb-5 line-clamp-3 text-[14px] leading-relaxed text-ink-2">
-                    {p.desc}
-                  </p>
-
-                  <TechList tech={p.tech} className="mb-5" />
-
-                  {p.note && (
-                    <p className="mb-5 mt-auto font-ui text-[10.5px] font-[600] uppercase tracking-[0.14em] text-faint">
-                      {p.note}
-                    </p>
-                  )}
-
-                  <ActionRow project={p} className={p.note ? "" : "mt-auto"} />
-                </div>
-              </article>
-            );
-          })}
+          {current.map((p) =>
+            active === "all" && p.id === featured.id ? null : card(p),
+          )}
         </div>
+
+        {earlier.length > 0 && (
+          <section aria-labelledby="earlier-h" className="mt-[72px]">
+            <h2 id="earlier-h" className="kicker mb-6 border-b border-line pb-4 text-faint">
+              Earlier work
+            </h2>
+            <div className="grid gap-6 lg:grid-cols-2">{earlier.map(card)}</div>
+          </section>
+        )}
 
         <nav className="mt-[60px] flex items-center justify-between border-t border-line pt-[32px] text-sm">
           <Link

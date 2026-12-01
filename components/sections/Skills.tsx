@@ -4,37 +4,27 @@ import Tag from "@/components/ui/Tag";
 import HighlightGrid from "@/components/vengeance/HighlightGrid";
 import { skills } from "@/lib/data";
 
-const [core, ...groups] = skills;
-
-// The interactive grid shows the everyday stack: the core group, topped up to
-// a full 12-cell grid with the most-used backend and testing tools.
-const gridItems = [
-  ...core.tags.map((label) => ({ label, note: "Core" })),
-  ...[
-    { label: "Express.js", note: "Backend" },
-    { label: "Jest", note: "Testing" },
-    { label: "Playwright", note: "Testing" },
-  ],
-].slice(0, 12);
+// The interactive grid previews each capability with its top two tools.
+const gridItems = skills.flatMap((g) => g.tags.slice(0, 2).map((label) => ({ label, note: g.title })));
 
 export default function Skills() {
   return (
     <section id="skills" className="py-24 max-sm:py-16">
       <div className="shell">
         <SectionHead
-          index="04"
+          index="03"
           label="Skills"
           meta="The toolkit"
           title="Tools I ship with."
-          lede="The core stack is production-proven — hover the grid. AI & data is what I'm actively shipping next."
+          lede="Grouped by capability — hover the grid for the everyday stack. AI is what I'm actively shipping next."
         />
 
         <Reveal>
           <HighlightGrid items={gridItems} className="mb-5 overflow-hidden rounded-card bg-elev" />
         </Reveal>
 
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-          {groups.map((group, i) => (
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {skills.map((group, i) => (
             <Reveal
               key={group.title}
               delay={i * 0.06}

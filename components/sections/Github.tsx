@@ -66,7 +66,7 @@ export default async function GithubSection() {
     <section id="github" className="py-24 max-sm:py-16">
       <div className="shell">
         <SectionHead
-          index="05"
+          index="04"
           label="GitHub"
           meta="Building in the open"
           title="Building in the open."

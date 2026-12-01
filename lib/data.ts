@@ -16,7 +16,7 @@ export const profile = {
   blog: "https://effortlesswithrahul.hashnode.dev/",
   siteUrl: "https://www.mrahuls.in/",
   tagline: "Building products from architecture to deployment.",
-  lede: "I engineer scalable web applications, robust backend systems, and intelligent AI-powered experiences using modern technologies.",
+  lede: "Full-Stack Software Engineer with 1.8 years building enterprise apps, AI-powered products and reliable full-stack systems.",
   heroChips: ["React.js", "Node.js", "TypeScript", "PostgreSQL", "Python"],
   availability: {
     open: true,
@@ -27,22 +27,10 @@ export const profile = {
 } as const;
 
 export const navLinks = [
-  { label: "Home", href: "/#home" },
-  { label: "About", href: "/#about" },
-  { label: "Experience", href: "/#experience" },
+  { label: "Work", href: "/#experience" },
   { label: "Projects", href: "/#projects" },
-  { label: "Skills", href: "/#skills" },
-  { label: "GitHub", href: "/#github" },
   { label: "Writing", href: "/#writing" },
   { label: "Contact", href: "/#contact" },
-] as const;
-
-export const contents = [
-  { n: "01", label: "Experience", href: "#experience" },
-  { n: "02", label: "Projects", href: "#projects" },
-  { n: "03", label: "Skills", href: "#skills" },
-  { n: "04", label: "Writing & Highlights", href: "#writing" },
-  { n: "05", label: "Contact", href: "#contact" },
 ] as const;
 
 export const about = {
@@ -155,7 +143,8 @@ export type Project = {
   desc: string;
   status: "live" | "design";
   statusLabel: string;
-  featured?: boolean;
+  /** Older work: listed under "Earlier work" on /projects, hidden on the homepage. */
+  archived?: boolean;
   tech: { label: string; kind?: "react" | "node" | "db" | "muted" }[];
   highlights?: string[];
   actions?: { label: string; href: string; primary?: boolean }[];
@@ -171,58 +160,37 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    id: "cinepulse",
-    title: "CinePulse",
-    subtitle: "Movie discovery & watchlist platform",
-    desc: "A full-stack platform for discovering movies, managing watchlists, tracking viewing activity, and analysing personal viewing habits — four watchlist states, star ratings, and an analytics dashboard over a normalised PostgreSQL schema.",
+    id: "supportiq",
+    title: "SupportIQ",
+    subtitle: "AI customer support platform",
+    desc:
+      "One script tag adds an AI support assistant to any website. It answers from your own docs with cited sources (pgvector + full-text hybrid search), triages every conversation with an LLM, hands off to a human when needed, and gives the team an inbox with an AI copilot and analytics.",
     status: "live",
-    statusLabel: "Production",
-    featured: true,
-    tech: [
-      { label: "React 19", kind: "react" },
-      { label: "Express 5", kind: "node" },
-      { label: "PostgreSQL", kind: "db" },
-      { label: "Prisma 7" },
-      { label: "JWT Auth" },
-      { label: "Zod" },
-    ],
-    highlights: [
-      "Cookie-based authentication with httpOnly JWT",
-      "Normalised relational architecture with Prisma migrations",
-      "Full-text search and advanced filtering",
-      "Viewing analytics with completion tracking",
-    ],
-    actions: [{ label: "Live Demo", href: "https://cinepulse-frontend.mrahuls104.workers.dev", primary: true }],
-    // TODO: add a Source action once the repo is public
-    caseStudy: "cinepulse",
-    // Real screenshot of the live sign-in page (the catalogue needs an account), 2026-11-09.
-    image: "/projects/cinepulse.webp",
-    mockup: "cinepulse",
-  },
-  {
-    id: "pharmacy",
-    title: "MediCart",
-    subtitle: "Online pharmacy storefront",
-    desc: "Category-driven pharmacy platform with medicine catalog, cart management via React Context, pincode serviceability check, and JWT-secured authentication.",
-    status: "live",
-    // The deployment (pharmacy-app-six.vercel.app) shows "Application error: a
-    // server-side exception has occurred" on its home page as of 2026-11-09, so
-    // the Live Demo action is removed.
-    // TODO: fix the deployment, then restore statusLabel "Live" and the Live Demo action.
+    // The demo (support-iq-puce.vercel.app) returns 404 as of 2026-11-20, so the
+    // Live Demo action is left out.
+    // TODO: redeploy, then restore statusLabel "Live", add the Live Demo action
+    // and a real screenshot as `image`.
     statusLabel: "Shipped",
     tech: [
-      { label: "React", kind: "react" },
-      { label: "Express", kind: "node" },
-      { label: "MongoDB", kind: "db" },
-      { label: "JWT" },
+      { label: "Next.js 16", kind: "react" },
+      { label: "React 19", kind: "react" },
+      { label: "PostgreSQL + pgvector", kind: "db" },
+      { label: "Prisma 7" },
+      { label: "OpenRouter API" },
+      { label: "TypeScript" },
+    ],
+    highlights: [
+      "RAG answers with citations from hybrid vector + full-text search",
+      "LLM triage with automatic human handoff",
+      "Agent inbox with an AI reply copilot",
+      "Works fully offline without an API key",
     ],
     actions: [
-      { label: "Source", href: "https://github.com/mrahulsit/Pharvia", primary: true },
+      // { label: "Live Demo", href: "https://support-iq-puce.vercel.app", primary: true },
+      { label: "Source", href: "https://github.com/mrahulsit/SupportIQ", primary: true },
     ],
-    caseStudy: "pharmacy",
-    // Real screenshot, taken from the repo's client running locally (2026-11-09).
-    image: "/projects/medicart.webp",
-    mockup: "pharmacy",
+    caseStudy: "supportiq",
+    mockup: "chatbot",
   },
   {
     id: "hourweft",
@@ -275,78 +243,94 @@ export const projects: Project[] = [
     mockup: "gemini",
   },
   {
-    id: "supportiq",
-    title: "SupportIQ",
-    subtitle: "AI customer support platform",
-    desc:
-      "One script tag adds an AI support assistant to any website. It answers from your own docs with cited sources (pgvector + full-text hybrid search), triages every conversation with an LLM, hands off to a human when needed, and gives the team an inbox with an AI copilot and analytics.",
+    id: "cinepulse",
+    title: "CinePulse",
+    subtitle: "Movie discovery & watchlist platform",
+    desc: "A full-stack platform for discovering movies, managing watchlists, tracking viewing activity, and analysing personal viewing habits — four watchlist states, star ratings, and an analytics dashboard over a normalised PostgreSQL schema.",
     status: "live",
-    // The demo (support-iq-puce.vercel.app) returns 404 as of 2026-11-20, so the
-    // Live Demo action is left out.
-    // TODO: redeploy, then restore statusLabel "Live", add the Live Demo action
-    // and a real screenshot as `image`.
-    statusLabel: "Shipped",
+    statusLabel: "Production",
     tech: [
-      { label: "Next.js 16", kind: "react" },
       { label: "React 19", kind: "react" },
-      { label: "PostgreSQL + pgvector", kind: "db" },
+      { label: "Express 5", kind: "node" },
+      { label: "PostgreSQL", kind: "db" },
       { label: "Prisma 7" },
-      { label: "OpenRouter API" },
-      { label: "TypeScript" },
+      { label: "JWT Auth" },
+      { label: "Zod" },
     ],
     highlights: [
-      "RAG answers with citations from hybrid vector + full-text search",
-      "LLM triage with automatic human handoff",
-      "Agent inbox with an AI reply copilot",
-      "Works fully offline without an API key",
+      "Cookie-based authentication with httpOnly JWT",
+      "Normalised relational architecture with Prisma migrations",
+      "Full-text search and advanced filtering",
+      "Viewing analytics with completion tracking",
+    ],
+    actions: [{ label: "Live Demo", href: "https://cinepulse-frontend.mrahuls104.workers.dev", primary: true }],
+    // TODO: add a Source action once the repo is public
+    caseStudy: "cinepulse",
+    // Real screenshot of the live sign-in page (the catalogue needs an account), 2026-11-09.
+    image: "/projects/cinepulse.webp",
+    mockup: "cinepulse",
+  },
+  {
+    id: "pharmacy",
+    // Course capstone: kept on /projects under "Earlier work", off the homepage.
+    archived: true,
+    title: "MediCart",
+    subtitle: "Online pharmacy storefront",
+    desc: "Category-driven pharmacy platform with medicine catalog, cart management via React Context, pincode serviceability check, and JWT-secured authentication.",
+    status: "live",
+    // The deployment (pharmacy-app-six.vercel.app) shows "Application error: a
+    // server-side exception has occurred" on its home page as of 2026-11-09, so
+    // the Live Demo action is removed.
+    // TODO: fix the deployment, then restore statusLabel "Live" and the Live Demo action.
+    statusLabel: "Shipped",
+    tech: [
+      { label: "React", kind: "react" },
+      { label: "Express", kind: "node" },
+      { label: "MongoDB", kind: "db" },
+      { label: "JWT" },
     ],
     actions: [
-      // { label: "Live Demo", href: "https://support-iq-puce.vercel.app", primary: true },
-      { label: "Source", href: "https://github.com/mrahulsit/SupportIQ", primary: true },
+      { label: "Source", href: "https://github.com/mrahulsit/Pharvia", primary: true },
     ],
-    caseStudy: "supportiq",
-    mockup: "chatbot",
+    caseStudy: "pharmacy",
+    // Real screenshot, taken from the repo's client running locally (2026-11-09).
+    image: "/projects/medicart.webp",
+    mockup: "pharmacy",
   },
 ];
 
+// Grouped by capability. Every tag here is one already listed before the regroup.
 export const skills = [
   {
-    title: "Core stack",
-    desc:
-      "Production-proven tools I use daily — from interface to database and deployment.",
-    tags: [
-      "React.js",
-      "Next.js",
-      "TypeScript",
-      "Node.js",
-      "PostgreSQL",
-      "Prisma",
-      "Tailwind CSS",
-      "GitHub Actions",
-      "Docker",
-    ],
+    title: "Frontend",
+    desc: "Production UIs in React and Next.js, typed end to end.",
+    tags: ["React.js", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS"],
   },
   {
     title: "Backend & APIs",
-    desc: "REST architecture, auth, validation, and containerised deployment.",
-    tags: ["Express.js", "FastAPI", "REST APIs", "JWT", "Zod"],
+    desc: "REST architecture, auth and validation; Java and Python from earlier engineering.",
+    tags: ["Node.js", "Express.js", "FastAPI", "REST APIs", "JWT", "Zod", "Python", "Java"],
   },
   {
-    title: "Testing & quality",
+    title: "Data",
+    desc: "Relational modelling, migrations and type-safe queries.",
+    tags: ["PostgreSQL", "Prisma", "SQL"],
+  },
+  {
+    title: "Cloud & DevOps",
+    desc: "Containerised builds and CI/CD pipelines.",
+    tags: ["Docker", "GitHub Actions"],
+  },
+  {
+    title: "Testing",
     desc: "Unit, E2E, and CI pipelines that keep refactors safe.",
     tags: ["Jest", "Playwright", "Vitest", "SonarQube"],
   },
   {
-    title: "AI & data",
+    title: "AI",
     tag: "exploring",
     desc: "LLM interfaces, retrieval-augmented features, and data-driven products.",
     tags: ["Gemini API", "OpenAI API", "Chatbot interfaces", "Vector search", "RAG patterns"],
-  },
-  {
-    title: "Languages",
-    desc:
-      "JavaScript and TypeScript for product work; Java and Python from earlier engineering.",
-    tags: ["TypeScript", "JavaScript", "Java", "Python", "SQL"],
   },
 ];
 

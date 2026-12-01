@@ -167,9 +167,11 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
 
   const design = cs.stage === "design";
   const project = projects.find((p) => p.caseStudy === cs.slug);
-  const position = caseStudies.findIndex((c) => c.slug === cs.slug);
-  const prev = caseStudies[position - 1];
-  const next = caseStudies[position + 1];
+  // Case studies follow the projects order, so numbering and prev/next match the site.
+  const ordered = projects.flatMap((p) => getCaseStudy(p.caseStudy ?? "") ?? []);
+  const position = ordered.findIndex((c) => c.slug === cs.slug);
+  const prev = ordered[position - 1];
+  const next = ordered[position + 1];
 
   let n = 0;
   const num = () => ++n;
@@ -188,7 +190,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         <div className="mb-12">
           <div className="mb-5 flex flex-wrap items-center gap-3">
             <span className={`${eyebrow} tabular-nums`}>
-              {cs.index} / {String(caseStudies.length).padStart(2, "0")}
+              {String(position + 1).padStart(2, "0")} / {String(ordered.length).padStart(2, "0")}
             </span>
             <Tag size="sm" variant={design ? "muted" : "accent"}>
               {cs.status}

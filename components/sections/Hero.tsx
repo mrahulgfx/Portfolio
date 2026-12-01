@@ -16,7 +16,7 @@ import HeroVisual from "./HeroVisual";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const ROLES = ["full-stack products", "React interfaces", "scalable APIs", "AI-powered features"];
+const ROLES = ["full-stack products", "REST APIs & backends", "AI-powered features", "enterprise platforms"];
 
 /** Rahul's local time (IST), client-only to avoid a hydration mismatch. */
 function useIST() {

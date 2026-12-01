@@ -11,7 +11,7 @@ export default function About() {
   return (
     <section id="about" className="py-24 max-sm:py-16">
       <div className="shell">
-        <SectionHead index="01" label="About" meta={profile.location} title={about.title} />
+        <SectionHead index="06" label="About" meta={profile.location} title={about.title} />
 
         <div className="grid gap-5 lg:grid-cols-12">
           {/* Story */}

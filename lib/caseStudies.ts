@@ -1,6 +1,5 @@
 export type CaseStudy = {
   slug: string;
-  index: string;
   title: string;
   subtitle: string;
   status: string;
@@ -31,7 +30,6 @@ export type CaseStudy = {
 export const caseStudies: CaseStudy[] = [
   {
     slug: "cinepulse",
-    index: "01",
     title: "CinePulse",
     subtitle: "Movie discovery & watchlist platform",
     status: "Production",
@@ -111,7 +109,6 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "pharmacy",
-    index: "02",
     title: "MediCart",
     subtitle: "Online pharmacy storefront",
     status: "Shipped",
@@ -187,7 +184,6 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "hourweft",
-    index: "03",
     title: "Hourweft",
     subtitle: "Work-log & timesheet platform",
     status: "Shipped",
@@ -275,7 +271,6 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "lumina",
-    index: "04",
     title: "Lumina",
     subtitle: "Full-stack AI chat assistant",
     status: "Shipped",
@@ -376,7 +371,6 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "supportiq",
-    index: "05",
     title: "SupportIQ",
     subtitle: "AI customer support platform",
     status: "Shipped",
