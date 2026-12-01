@@ -368,8 +368,7 @@ export const githubDisplayNames: Record<string, string> = {};
  * badge is hidden so the GitHub section never advertises a dead link.
  * Remove a name once its deployment is back up.
  */
-// Their GitHub homepage fields still point at the old dead deployments (2026-12-01).
-export const githubOfflineHomepages = new Set<string>(["SupportIQ", "Pharvia"]);
+export const githubOfflineHomepages = new Set<string>();
 
 export const contact = {
   title: "Let's build something useful.",
