@@ -179,7 +179,7 @@ export const caseStudies: CaseStudy[] = [
     links: [
       // Live Demo removed: the deployment errors on load (see lib/data.ts).
       // TODO: restore { label: "Live Demo", href: "https://pharmacy-app-six.vercel.app" } once fixed.
-      { label: "Source Code", href: "https://github.com/mrahulsit/Pharvia" },
+      { label: "Source Code", href: "https://github.com/mrahulgfx/Pharvia" },
     ],
   },
   {
@@ -267,7 +267,7 @@ export const caseStudies: CaseStudy[] = [
       "Automated tests for the API and the import/export round trip",
       "A public deployment",
     ],
-    links: [{ label: "Source Code", href: "https://github.com/mrahulsit/Hourweft" }],
+    links: [{ label: "Source Code", href: "https://github.com/mrahulgfx/Hourweft" }],
   },
   {
     slug: "lumina",
@@ -366,7 +366,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     links: [
       // TODO: add { label: "Live Demo", href: ... } once the deployment is back up.
-      { label: "Source Code", href: "https://github.com/mrahulsit/lumina" },
+      { label: "Source Code", href: "https://github.com/mrahulgfx/lumina" },
     ],
   },
   {
@@ -475,7 +475,7 @@ export const caseStudies: CaseStudy[] = [
     links: [
       // The demo (support-iq-puce.vercel.app) returns 404 (see lib/data.ts).
       // TODO: add { label: "Live Demo", href: "https://support-iq-puce.vercel.app" } once redeployed.
-      { label: "Source Code", href: "https://github.com/mrahulsit/SupportIQ" },
+      { label: "Source Code", href: "https://github.com/mrahulgfx/SupportIQ" },
     ],
   },
 ];

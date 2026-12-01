@@ -13,7 +13,7 @@ import {
 
 export const revalidate = 3600;
 
-const GH_USER = "mrahulsit";
+const GH_USER = profile.githubHandle;
 
 type GhProfile = { public_repos: number; created_at: string };
 type GhRepo = {

@@ -51,7 +51,7 @@ public/                 # favicons, og-image.jpg
 
 - **⌘K / Ctrl+K command palette** — navigation, theme toggle, copy email, open résumé, GitHub/LinkedIn.
 - **Easter egg** — type `sudo hire rahul` anywhere: terminal boot sequence, WebAudio blips, and the **Keyhunter** snake game (best score in `localStorage.keyhunter_best`).
-- **Live GitHub section** — server component fetching `mrahulsit`'s profile + top repos, revalidated hourly, with graceful fallback.
+- **Live GitHub section** — server component fetching `mrahulgfx`'s profile + top repos, revalidated hourly, with graceful fallback.
 - **Theme** — dark default, no-flash inline script, `localStorage.theme`.
 - **Analytics** — local visitor/session counters in the footer.
 - **Resume** — print stylesheet (`print-color-adjust`) for PDF export.

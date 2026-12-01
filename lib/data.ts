@@ -9,8 +9,8 @@ export const profile = {
   experienceYears: "1.8",
   workModes: "On-site, hybrid & remote",
   email: "mrahuls104@gmail.com",
-  github: "https://github.com/mrahulsit",
-  githubHandle: "mrahulsit",
+  github: "https://github.com/mrahulgfx",
+  githubHandle: "mrahulgfx",
   linkedin: "https://www.linkedin.com/in/rahulmishra-dev/",
   linkedinHandle: "rahulmishra-dev",
   blog: "https://effortlesswithrahul.hashnode.dev/",
@@ -187,7 +187,7 @@ export const projects: Project[] = [
     ],
     actions: [
       // { label: "Live Demo", href: "https://support-iq-puce.vercel.app", primary: true },
-      { label: "Source", href: "https://github.com/mrahulsit/SupportIQ", primary: true },
+      { label: "Source", href: "https://github.com/mrahulgfx/SupportIQ", primary: true },
     ],
     caseStudy: "supportiq",
     mockup: "chatbot",
@@ -211,7 +211,7 @@ export const projects: Project[] = [
       { label: "JWT" },
     ],
     actions: [
-      { label: "Source", href: "https://github.com/mrahulsit/Hourweft", primary: true },
+      { label: "Source", href: "https://github.com/mrahulgfx/Hourweft", primary: true },
     ],
     caseStudy: "hourweft",
     mockup: "worktrack",
@@ -235,7 +235,7 @@ export const projects: Project[] = [
       { label: "TypeScript" },
     ],
     actions: [
-      { label: "Source", href: "https://github.com/mrahulsit/lumina", primary: true },
+      { label: "Source", href: "https://github.com/mrahulgfx/lumina", primary: true },
     ],
     caseStudy: "lumina",
     // Real screenshot of the landing page, taken from the repo running locally (2026-11-09).
@@ -290,7 +290,7 @@ export const projects: Project[] = [
       { label: "JWT" },
     ],
     actions: [
-      { label: "Source", href: "https://github.com/mrahulsit/Pharvia", primary: true },
+      { label: "Source", href: "https://github.com/mrahulgfx/Pharvia", primary: true },
     ],
     caseStudy: "pharmacy",
     // Real screenshot, taken from the repo's client running locally (2026-11-09).
