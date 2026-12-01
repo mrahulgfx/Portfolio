@@ -10,6 +10,8 @@ const fraunces = Fraunces({
   axes: ["opsz"],
   variable: "--font-fraunces",
   display: "swap",
+  // Only the résumé uses it; preloading it on every page cost ~150 KB of early bandwidth.
+  preload: false,
 });
 
 const inter = Inter({
