@@ -1,18 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { ToastProvider } from "@/lib/toast";
 import { profile } from "@/lib/data";
-
-const fraunces = Fraunces({
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  axes: ["opsz"],
-  variable: "--font-fraunces",
-  display: "swap",
-  // Only the résumé uses it; preloading it on every page cost ~150 KB of early bandwidth.
-  preload: false,
-});
 
 const inter = Inter({
   subsets: ["latin"],
@@ -107,7 +97,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body
-        className={`${fraunces.variable} ${inter.variable} ${grotesk.variable} ${jbmono.variable} font-ui`}
+        className={`${inter.variable} ${grotesk.variable} ${jbmono.variable} font-ui`}
       >
         <ToastProvider>
           <a className="skip" href="#main">
