@@ -177,8 +177,7 @@ export const caseStudies: CaseStudy[] = [
       "Automated tests for cart and checkout",
     ],
     links: [
-      // Live Demo removed: the deployment errors on load (see lib/data.ts).
-      // TODO: restore { label: "Live Demo", href: "https://pharmacy-app-six.vercel.app" } once fixed.
+      { label: "Live Demo", href: "https://pharvia-med.vercel.app" },
       { label: "Source Code", href: "https://github.com/mrahulgfx/Pharvia" },
     ],
   },
@@ -365,8 +364,8 @@ export const caseStudies: CaseStudy[] = [
       "Automated tests for the streaming and authentication flows",
     ],
     links: [
-      // TODO: add { label: "Live Demo", href: ... } once the deployment is back up.
-      { label: "Source Code", href: "https://github.com/mrahulgfx/lumina" },
+      { label: "Live Demo", href: "https://luminachat-app.vercel.app" },
+      { label: "Source Code", href: "https://github.com/mrahulgfx/Lumina" },
     ],
   },
   {
@@ -473,8 +472,7 @@ export const caseStudies: CaseStudy[] = [
       "Team members with roles and email alerts for escalations",
     ],
     links: [
-      // The demo (support-iq-puce.vercel.app) returns 404 (see lib/data.ts).
-      // TODO: add { label: "Live Demo", href: "https://support-iq-puce.vercel.app" } once redeployed.
+      { label: "Live Demo", href: "https://support-chat-iq.vercel.app" },
       { label: "Source Code", href: "https://github.com/mrahulgfx/SupportIQ" },
     ],
   },

@@ -33,7 +33,6 @@ export default function StaggerText({
 
   return (
     <motion.span
-      aria-label={text}
       className={className}
       style={{ display: "inline-block" }}
       initial={reduce ? false : "hidden"}
@@ -43,6 +42,7 @@ export default function StaggerText({
         show: { transition: { staggerChildren: stagger, delayChildren: delay } },
       }}
     >
+      <span className="sr-only">{text}</span>
       {parts.map((part, i) => (
         <span
           key={i}

@@ -4,7 +4,7 @@
  * Glitch Text — adapted from Vengeance UI (`ascii-glitch-ripple`).
  * On hover, a wave of ASCII glyphs ripples out from the cursor through the
  * text, then settles back. Renders a <span> so it can sit inside any link;
- * the real text stays in an aria-label, and reduced-motion users get none of it.
+ * the real text stays in a screen-reader-only copy, and reduced-motion users get none of it.
  */
 import { useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
@@ -111,7 +111,8 @@ export default function GlitchText({
   }, [text, duration]);
 
   return (
-    <span aria-label={text} className={cn("relative inline-block whitespace-nowrap", className)}>
+    <span className={cn("relative inline-block whitespace-nowrap", className)}>
+      <span className="sr-only">{text}</span>
       <span ref={ref} aria-hidden className="inline-block">
         {text}
       </span>

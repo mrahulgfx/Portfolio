@@ -166,11 +166,8 @@ export const projects: Project[] = [
     desc:
       "One script tag adds an AI support assistant to any website. It answers from your own docs with cited sources (pgvector + full-text hybrid search), triages every conversation with an LLM, hands off to a human when needed, and gives the team an inbox with an AI copilot and analytics.",
     status: "live",
-    // The demo (support-iq-puce.vercel.app) returns 404 as of 2026-11-20, so the
-    // Live Demo action is left out.
-    // TODO: redeploy, then restore statusLabel "Live", add the Live Demo action
-    // and a real screenshot as `image`.
-    statusLabel: "Shipped",
+    // TODO: add a real screenshot as `image`.
+    statusLabel: "Live",
     tech: [
       { label: "Next.js 16", kind: "react" },
       { label: "React 19", kind: "react" },
@@ -186,8 +183,8 @@ export const projects: Project[] = [
       "Works fully offline without an API key",
     ],
     actions: [
-      // { label: "Live Demo", href: "https://support-iq-puce.vercel.app", primary: true },
-      { label: "Source", href: "https://github.com/mrahulgfx/SupportIQ", primary: true },
+      { label: "Live Demo", href: "https://support-chat-iq.vercel.app", primary: true },
+      { label: "Source", href: "https://github.com/mrahulgfx/SupportIQ" },
     ],
     caseStudy: "supportiq",
     mockup: "chatbot",
@@ -223,10 +220,7 @@ export const projects: Project[] = [
     desc:
       "An AI assistant on Google's Gemini API with streaming answers, saved and searchable conversations, web search with citations, and image generation — React over an Express and Postgres backend.",
     status: "live",
-    // The Vercel deployment (gemini-clone-five-mu.vercel.app) returns
-    // DEPLOYMENT_NOT_FOUND as of 2026-11-09, so the Live Demo action is removed.
-    // TODO: redeploy, then restore statusLabel "Live" and the Live Demo action.
-    statusLabel: "Shipped",
+    statusLabel: "Live",
     tech: [
       { label: "React 18", kind: "react" },
       { label: "Express", kind: "node" },
@@ -235,7 +229,8 @@ export const projects: Project[] = [
       { label: "TypeScript" },
     ],
     actions: [
-      { label: "Source", href: "https://github.com/mrahulgfx/lumina", primary: true },
+      { label: "Live Demo", href: "https://luminachat-app.vercel.app", primary: true },
+      { label: "Source", href: "https://github.com/mrahulgfx/Lumina" },
     ],
     caseStudy: "lumina",
     // Real screenshot of the landing page, taken from the repo running locally (2026-11-09).
@@ -278,11 +273,7 @@ export const projects: Project[] = [
     subtitle: "Online pharmacy storefront",
     desc: "Category-driven pharmacy platform with medicine catalog, cart management via React Context, pincode serviceability check, and JWT-secured authentication.",
     status: "live",
-    // The deployment (pharmacy-app-six.vercel.app) shows "Application error: a
-    // server-side exception has occurred" on its home page as of 2026-11-09, so
-    // the Live Demo action is removed.
-    // TODO: fix the deployment, then restore statusLabel "Live" and the Live Demo action.
-    statusLabel: "Shipped",
+    statusLabel: "Live",
     tech: [
       { label: "React", kind: "react" },
       { label: "Express", kind: "node" },
@@ -290,7 +281,8 @@ export const projects: Project[] = [
       { label: "JWT" },
     ],
     actions: [
-      { label: "Source", href: "https://github.com/mrahulgfx/Pharvia", primary: true },
+      { label: "Live Demo", href: "https://pharvia-med.vercel.app", primary: true },
+      { label: "Source", href: "https://github.com/mrahulgfx/Pharvia" },
     ],
     caseStudy: "pharmacy",
     // Real screenshot, taken from the repo's client running locally (2026-11-09).
@@ -358,7 +350,7 @@ export const writing = {
 export const githubRepoDescriptions: Record<string, string> = {
   Pharvia:
     "Online pharmacy storefront with catalog, cart, pincode serviceability and JWT auth.",
-  lumina:
+  Lumina:
     "Full-stack Gemini chat assistant with streaming, saved chats and web search.",
   Hourweft:
     "Work-log and timesheet app with day/week/month views and Excel/PDF import and export.",
@@ -372,7 +364,6 @@ export const githubRepoDescriptions: Record<string, string> = {
  */
 export const githubDisplayNames: Record<string, string> = {
   Pharvia: "MediCart",
-  lumina: "Lumina",
 };
 
 /**
@@ -380,9 +371,8 @@ export const githubDisplayNames: Record<string, string> = {
  * badge is hidden so the GitHub section never advertises a dead link.
  * Remove a name once its deployment is back up.
  */
-// Pharvia's demo returns 200 but shows "Application error" (checked 2026-12-01);
-// Portfolio's homepage field still points at the dead resume-2024-portfolio URL.
-export const githubOfflineHomepages = new Set<string>(["lumina", "SupportIQ", "Pharvia", "Portfolio"]);
+// Their GitHub homepage fields still point at the old dead deployments (2026-12-01).
+export const githubOfflineHomepages = new Set<string>(["SupportIQ", "Pharvia"]);
 
 export const contact = {
   title: "Let's build something useful.",

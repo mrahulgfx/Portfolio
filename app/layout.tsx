@@ -32,9 +32,8 @@ const jbmono = JetBrains_Mono({
   display: "swap",
 });
 
-const title = `${profile.name} — ${profile.role} | Full Stack Developer`;
-const description =
-  "Software Engineer building scalable web applications with React, Next.js, TypeScript, PostgreSQL and AI-powered features. Open to software engineering opportunities.";
+const title = `${profile.name} — Full-Stack Software Engineer`;
+const description = `${profile.lede} React, Next.js, Node.js, TypeScript, PostgreSQL. Open to software engineering roles.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.siteUrl),
@@ -54,8 +53,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary",
     title,
-    description:
-      "Software Engineer building full-stack applications with React.js, Node.js, TypeScript and PostgreSQL.",
+    description,
   },
   icons: {
     icon: [{ rel: "icon", url: "/favicon.svg", type: "image/svg+xml" }],

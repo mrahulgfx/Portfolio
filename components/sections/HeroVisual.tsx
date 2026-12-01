@@ -19,8 +19,11 @@ let webgl2: boolean | undefined;
 /** Probed once per page load: creating a GL context is not free. */
 function hasWebGL2() {
   if (webgl2 === undefined) {
-    const gl = document.createElement("canvas").getContext("webgl2");
-    webgl2 = Boolean(gl);
+    // Skip software (CPU) WebGL: the always-on render loop blocks the main thread for seconds.
+    const gl = document.createElement("canvas").getContext("webgl2", { failIfMajorPerformanceCaveat: true });
+    const info = gl?.getExtension("WEBGL_debug_renderer_info");
+    const renderer = gl ? String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER)) : "";
+    webgl2 = Boolean(gl) && !/swiftshader|llvmpipe|software/i.test(renderer);
     gl?.getExtension("WEBGL_lose_context")?.loseContext();
   }
   return webgl2;

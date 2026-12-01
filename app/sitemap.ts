@@ -8,7 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const caseStudies = projects
     .filter((project) => project.caseStudy)
     .map((project) => ({
-      url: `${base}/projects/${project.id}`,
+      url: `${base}/projects/${project.caseStudy}`,
       lastModified: now,
       changeFrequency: "monthly" as const,
       priority: 0.6,
