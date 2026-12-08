@@ -126,10 +126,10 @@ export default async function ProjectsPage({
 
         {/* Featured */}
         {active === "all" && featured && (
-          <article className="group grid overflow-hidden rounded-xl border border-line bg-elev transition-colors duration-250 hover:border-line-strong lg:grid-cols-[1.02fr_1fr]">
+          <article className="group grid overflow-hidden rounded-xl border border-line bg-elev transition-colors duration-250 hover:border-line-strong">
             <ProjectScreen
               project={featured}
-              className="border-b border-line lg:border-b-0 lg:border-r"
+              className="border-b border-line"
             />
             <div className="flex flex-col p-7 sm:p-10 lg:p-11">
               <div className="mb-7 flex items-center justify-between gap-4">

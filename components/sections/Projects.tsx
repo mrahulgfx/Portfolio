@@ -180,6 +180,20 @@ export function ProjectScreen({
   className?: string;
 }) {
   const Screen = mockups[project.mockup];
+  // Real screenshots fill their container edge to edge; drawn mockups sit in a padded frame.
+  if (project.image) {
+    return (
+      <div className={`relative aspect-[16/10] w-full overflow-hidden ${className}`}>
+        <Image
+          src={project.image}
+          alt={`${project.title} interface screenshot`}
+          fill
+          sizes={compact ? "(max-width: 768px) 100vw, 560px" : "(max-width: 1200px) 100vw, 1160px"}
+          className="object-cover object-top"
+        />
+      </div>
+    );
+  }
   return (
     <div
       className={`relative flex items-center justify-center bg-[radial-gradient(130%_120%_at_50%_-10%,var(--bg-sink),var(--bg)_70%)] ${
@@ -188,22 +202,11 @@ export function ProjectScreen({
     >
       <div
         className={`w-full overflow-hidden rounded-xl border border-line-strong/70 bg-bg shadow-card ${
-          // Real screenshots get more room on detail pages than the drawn mockups.
-          compact ? "max-w-[360px]" : project.image ? "max-w-[760px]" : "max-w-[440px]"
+          compact ? "max-w-[360px]" : "max-w-[440px]"
         } ${ease} group-hover:border-line-strong`}
       >
         <div className="relative aspect-[16/10] w-full [&>svg]:block [&>svg]:h-full [&>svg]:w-full">
-          {project.image ? (
-            <Image
-              src={project.image}
-              alt={`${project.title} interface screenshot`}
-              fill
-              sizes={compact ? "(max-width: 768px) 90vw, 360px" : "(max-width: 1024px) 90vw, 760px"}
-              className="object-cover object-top"
-            />
-          ) : (
-            <Screen />
-          )}
+          <Screen />
         </div>
       </div>
     </div>

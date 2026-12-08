@@ -253,7 +253,7 @@ export const projects: Project[] = [
     actions: [{ label: "Live Demo", href: "https://cinepulse-frontend.mrahuls104.workers.dev", primary: true }],
     // TODO: add a Source action once the repo is public
     caseStudy: "cinepulse",
-    // Real screenshot of the live sign-in page (the catalogue needs an account), 2026-11-09.
+    // Real screenshot of the live sign-in page (the catalogue needs an account), 2026-12-08.
     image: "/projects/cinepulse.webp",
     mockup: "cinepulse",
   },
@@ -277,8 +277,8 @@ export const projects: Project[] = [
       { label: "Source", href: "https://github.com/mrahulgfx/Pharvia" },
     ],
     caseStudy: "pharmacy",
-    // Real screenshot, taken from the repo's client running locally (2026-11-09).
-    image: "/projects/medicart.webp",
+    // Real screenshot of the live storefront, 2026-12-08.
+    image: "/projects/pharvia.webp",
     mockup: "pharmacy",
   },
 ];
