@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-08 — Real project screenshots
+
+| What | Where | File |
+|---|---|---|
+| SupportIQ: placeholder mockup replaced with a real screenshot of the live landing page (1600×1000) | Home projects, /projects, SupportIQ case study | `public/projects/supportiq.webp`, `lib/data.ts` |
+| Hourweft: placeholder mockup replaced with a real dashboard screenshot, from the repo running locally with a sample week of entries (Dec 2–8) | Home projects, /projects, Hourweft case study | `public/projects/hourweft.webp`, `lib/data.ts` |
+
 ## 2026-12-08 — Week 1 quick fixes and design pass
 
 ### Quick fixes

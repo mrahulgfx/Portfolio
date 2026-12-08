@@ -155,7 +155,6 @@ export const projects: Project[] = [
     desc:
       "One script tag adds an AI support assistant to any website. It answers from your own docs with cited sources (pgvector + full-text hybrid search), triages every conversation with an LLM, hands off to a human when needed, and gives the team an inbox with an AI copilot and analytics.",
     status: "live",
-    // TODO: add a real screenshot as `image`.
     statusLabel: "Live",
     tech: [
       { label: "Next.js 16", kind: "react" },
@@ -176,6 +175,8 @@ export const projects: Project[] = [
       { label: "Source", href: "https://github.com/mrahulgfx/SupportIQ" },
     ],
     caseStudy: "supportiq",
+    // Real screenshot of the live landing page, 2026-12-08.
+    image: "/projects/supportiq.webp",
     mockup: "chatbot",
   },
   {
@@ -186,7 +187,7 @@ export const projects: Project[] = [
       "A full-stack timesheet app: log daily work against projects, review it in day, week and month views, import existing Excel/PDF timesheets with an editable preview, and export formatted reports — Next.js over an Express and PostgreSQL API.",
     status: "live",
     // Not deployed yet (README, 2026-11-19), so only the Source action is shown.
-    // TODO: add a Live Demo action and a real screenshot once it's deployed.
+    // TODO: add a Live Demo action once it's deployed.
     statusLabel: "Shipped",
     tech: [
       { label: "Next.js 16", kind: "react" },
@@ -200,6 +201,8 @@ export const projects: Project[] = [
       { label: "Source", href: "https://github.com/mrahulgfx/Hourweft", primary: true },
     ],
     caseStudy: "hourweft",
+    // Real screenshot of the dashboard, from the repo running locally with a sample week of entries (2026-12-08).
+    image: "/projects/hourweft.webp",
     mockup: "worktrack",
   },
   {

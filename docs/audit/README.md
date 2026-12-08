@@ -37,5 +37,4 @@ in `before/` and `after/` (not committed); the side-by-sides here are.
 ## Left for later (not done)
 
 - "At a glance" in Experience repeats the hero stat strip. Left alone because the timeline was marked done.
-- SupportIQ and Hourweft still use placeholder mockups instead of screenshots (`lib/data.ts` TODOs).
 - Four GitHub repos not shown on the site have dead homepage URLs: Chatbot, Medicine-app, pharmacyapp09 and Portfolio-react.
