@@ -1,0 +1,55 @@
+# Changelog
+
+## 2026-12-08 — Week 1 quick fixes and design pass
+
+### Quick fixes
+
+| What | Where | File |
+|---|---|---|
+| SupportIQ live demo on its GitHub repo: already set to `support-chat-iq.vercel.app`, nothing to change | GitHub repo settings | none |
+| Checked every demo, repo, case-study and résumé link (all return 200); no 404s on the site | Whole site | none |
+| Résumé, Email, LinkedIn and GitHub are one tap from the nav bar on phones (they were hidden below 640px) | Header | `components/layout/Header.tsx` |
+| Email, LinkedIn and GitHub row with 44px tap targets under the hero buttons | Hero | `components/sections/Hero.tsx` |
+| Junior Software Engineer ends Jun 2026 (it overlapped Full Stack Engineer by a month) | Experience | `lib/data.ts` |
+| Education dates match the résumé: Dec 2021 — May 2025 | About | `lib/data.ts` |
+| Résumé headline matches the site ("Software Engineer · Full Stack Developer"); Aptus listed as 3 roles with the site's dates; rebuilt with pdflatex (MiKTeX) | Résumé PDF | `public/Rahul_Mishra_Full_Stack_Developer.pdf`, source `D:\CV_Jobs\Fresh\latex\Rahul_Mishra_Full_Stack_Developer.tex` |
+
+### Design tokens
+
+| What | Where | File |
+|---|---|---|
+| All tokens moved to one file: colour, type scale, spacing, radius scale, motion durations and easing | Global | `app/tokens.css` (imported by `app/globals.css`) |
+| 27 arbitrary font sizes mapped to the 10-step scale (`text-2xs` … `text-5xl`) | All components | `components/**`, `app/**` |
+| Arbitrary radii mapped to the scale (`rounded-sm` … `rounded-3xl`); off-grid spacing snapped to 4px | All components | `components/**`, `app/**` |
+| Default transition 200ms on one ease-out curve; 300/500/700ms transitions become 250ms | All components | `app/tokens.css`, `components/**` |
+| Entrance motion shortened to 250ms (reveals, hero, name stagger, rotating word) | Hero, Reveal | `components/ui/Reveal.tsx`, `components/sections/Hero.tsx`, `components/vengeance/StaggerText.tsx`, `components/vengeance/FlipFadeText.tsx` |
+| Tabular numbers for stats, dates and kickers | Global | `app/globals.css` |
+| Body text 16.5px → 16px, so it sits on the scale | Global | `app/globals.css` |
+
+### Removed slop
+
+| What | Where | File |
+|---|---|---|
+| Lime radial glow blob | Hero | `components/sections/Hero.tsx` |
+| Cursor spotlight glow and glowing active-link bar | Header nav | `components/layout/Header.tsx` |
+| Glow blob, glowing dot, the lime "What I'm looking for" box (it repeated the lede), and the duplicated form intro | Contact | `components/sections/Contact.tsx` |
+| Filler contact lede rewritten | Contact | `lib/data.ts` |
+| Hover grid that repeated the tools below it (component deleted), and 6 identical skill cards replaced with one ruled list | Skills | `components/sections/Skills.tsx`, `components/vengeance/HighlightGrid.tsx` (deleted) |
+| 4 boxed stat cards replaced with a ruled strip; 6 repo cards replaced with a ruled list; filler lede and duplicate meta rewritten | GitHub | `components/sections/Github.tsx` |
+| Box around the promotion path (a box inside the job card), hover lift on the job card, and boxed course cards (now ruled rows) | Experience | `components/sections/ExperienceTimeline.tsx` |
+| 5-box bento replaced with unboxed story, pull quote and education row; the portrait is the only surface. "Focus" chips removed (they repeated Skills) | About | `components/sections/About.tsx`, `lib/data.ts` |
+| Decision and challenge cards replaced with ruled rows | Case study pages | `app/(site)/projects/[slug]/page.tsx` |
+| "N viewing now" and "N total visits": they counted the visitor's own browser storage, not real traffic | Footer | `components/layout/Footer.tsx` |
+| Unused and duplicate keyframes (`sheet-in`, `pulse-node`, `pulse-dot`, the second `blink`) | Global | `app/globals.css` |
+
+### States, keyboard and motion
+
+| What | Where | File |
+|---|---|---|
+| GitHub data streams behind Suspense with a skeleton that matches the loaded layout | GitHub | `components/sections/Github.tsx` |
+| Designed error and empty states | GitHub | `components/sections/Github.tsx` |
+| On submit, focus moves to the first invalid field | Contact form | `components/sections/Contact.tsx` |
+| Focus ring around the whole project row (it was only an underline) | Projects | `components/sections/Projects.tsx` |
+| Under reduced motion, infinite animations run once and stop (they used to flicker at 1ms per loop) | Global | `app/globals.css` |
+
+Audit and before/after screenshots: `docs/audit/README.md`.

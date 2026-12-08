@@ -10,8 +10,8 @@ const variants: Record<TagVariant, string> = {
 };
 
 const sizes: Record<TagSize, string> = {
-  sm: "px-2.5 py-1 text-[11.5px]",
-  md: "px-3 py-1.5 text-[12.5px]",
+  sm: "px-2.5 py-1 text-2xs",
+  md: "px-3 py-1.5 text-xs",
 };
 
 export default function Tag({

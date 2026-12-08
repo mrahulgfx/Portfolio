@@ -15,7 +15,7 @@ export default function SectionHead({ index, label, meta, title, lede }: Section
       <div className="mb-8 flex items-center gap-4 border-b border-line pb-4 max-sm:mb-6">
         <p className="kicker flex items-center gap-3 text-ink">
           {index && (
-            <span className="inline-flex h-7 min-w-7 items-center justify-center rounded-full bg-accent px-2 text-[11px] text-accent-text">
+            <span className="inline-flex h-7 min-w-7 items-center justify-center rounded-full bg-accent px-2 text-2xs text-accent-text">
               {index}
             </span>
           )}
@@ -33,7 +33,7 @@ export default function SectionHead({ index, label, meta, title, lede }: Section
           <StaggerText text={title} />
         </h2>
         {lede && (
-          <p className="max-w-[38em] text-[16px] leading-relaxed text-muted lg:pb-2">{lede}</p>
+          <p className="max-w-[38em] text-base leading-relaxed text-muted lg:pb-2">{lede}</p>
         )}
       </div>
     </div>

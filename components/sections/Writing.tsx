@@ -21,7 +21,7 @@ export default function Writing() {
             <Reveal
               key={post.href + post.title}
               delay={i * 0.06}
-              className="group/post rounded-card border border-line bg-elev p-8 transition-[border-color,box-shadow] duration-300 hover:border-teal hover:shadow-lift sm:p-10 lg:p-12"
+              className="group/post rounded-card border border-line bg-elev p-8 transition-[border-color,box-shadow] duration-250 hover:border-teal hover:shadow-lift sm:p-10 lg:p-12"
             >
               <div className="grid gap-8 lg:grid-cols-[1fr_220px] lg:gap-14">
                 <div>
@@ -36,7 +36,7 @@ export default function Writing() {
                     href={post.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group inline-flex items-center gap-2 rounded-full bg-teal px-5 py-2.5 font-ui text-[14px] font-[600] text-pearl transition-transform duration-200 hover:-translate-y-0.5"
+                    className="group inline-flex items-center gap-2 rounded-full bg-teal px-5 py-2.5 font-ui text-sm font-[600] text-pearl transition-transform duration-200 hover:-translate-y-0.5"
                   >
                     Read the essay
                     <ArrowRight
@@ -51,12 +51,12 @@ export default function Writing() {
                     <p className="kicker mb-1.5 text-faint">
                       Published
                     </p>
-                    <p className="text-[14px] font-[550] text-ink">Hashnode</p>
+                    <p className="text-sm font-[550] text-ink">Hashnode</p>
                     <a
                       href={post.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-1 inline-flex items-center gap-1.5 text-[12.5px] text-muted underline-offset-4 transition-colors hover:text-ink hover:underline"
+                      className="mt-1 inline-flex items-center gap-1.5 text-xs text-muted underline-offset-4 transition-colors hover:text-ink hover:underline"
                     >
                       effortlesswithrahul
                       <ArrowUpRight size={10} className="opacity-70" />

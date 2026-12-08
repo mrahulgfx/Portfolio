@@ -5,17 +5,13 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, animate, motion } from "framer-motion";
 import { FaGithub as Github, FaLinkedin as Linkedin } from "react-icons/fa";
-import { FiArrowUpRight, FiX as X } from "react-icons/fi";
+import { FiArrowUpRight, FiFileText, FiMail, FiX as X } from "react-icons/fi";
 import { navLinks, profile } from "@/lib/data";
 import { SECTION_NAV_EVENT, type SectionNavDetail } from "@/lib/sectionNav";
 
-/**
- * Section links with the Vengeance UI "Spotlight Navbar" lighting: a soft lime
- * glow follows the cursor, and a lime bar springs to sit under the active link.
- */
+/** Section links; a lime bar springs to sit under the active link. */
 function SpotlightLinks({ isLinkActive }: { isLinkActive: (href: string) => boolean }) {
   const navRef = useRef<HTMLElement>(null);
-  const [hovering, setHovering] = useState(false);
   const ambienceX = useRef(0);
   const ambienceW = useRef(0);
   const activeHref = navLinks.find((l) => isLinkActive(l.href))?.href;
@@ -64,26 +60,11 @@ function SpotlightLinks({ isLinkActive }: { isLinkActive: (href: string) => bool
     <nav
       ref={navRef}
       aria-label="Sections"
-      onMouseMove={(e) => {
-        const r = e.currentTarget.getBoundingClientRect();
-        e.currentTarget.style.setProperty("--spotlight-x", `${e.clientX - r.left}px`);
-      }}
-      onMouseEnter={() => setHovering(true)}
-      onMouseLeave={() => setHovering(false)}
       className="relative hidden h-10 items-center overflow-hidden rounded-full lg:flex"
     >
       <span
         aria-hidden
-        className="pointer-events-none absolute inset-0 transition-opacity duration-300"
-        style={{
-          opacity: hovering ? 1 : 0,
-          background:
-            "radial-gradient(90px circle at var(--spotlight-x) 100%, rgba(185,241,47,0.2), transparent 70%)",
-        }}
-      />
-      <span
-        aria-hidden
-        className="pointer-events-none absolute bottom-0.5 h-[2px] rounded-full bg-lime shadow-[0_0_12px_rgba(185,241,47,0.9)] transition-opacity duration-300"
+        className="pointer-events-none absolute bottom-0.5 h-[2px] rounded-full bg-lime transition-opacity duration-250"
         style={{
           left: "calc(var(--ambience-x, 0px) - var(--ambience-w, 0px) / 2)",
           width: "var(--ambience-w, 0px)",
@@ -98,7 +79,7 @@ function SpotlightLinks({ isLinkActive }: { isLinkActive: (href: string) => bool
             href={l.href}
             data-href={l.href}
             aria-current={isActive ? "page" : undefined}
-            className={`relative z-[1] whitespace-nowrap rounded-full px-3 py-2 text-[13px] font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime ${
+            className={`relative z-[1] whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime ${
               isActive ? "text-pearl" : "text-[#94a9b4] hover:text-pearl"
             }`}
           >
@@ -215,14 +196,15 @@ export default function Header() {
     };
   }, []);
 
+  // Visible at every width: on phones these are the one-tap résumé / email / LinkedIn / GitHub.
   const iconBtn =
-    "relative hidden h-10 w-10 items-center justify-center rounded-full border border-line text-pearl/80 transition-colors duration-200 hover:border-lime hover:bg-lime hover:text-teal sm:inline-flex";
+    "relative inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line text-pearl/80 transition-colors duration-[var(--dur)] ease-[var(--ease)] hover:border-lime hover:bg-lime hover:text-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime";
 
   return (
     <header className="pointer-events-none sticky top-0 z-[100] px-4 pt-5 sm:px-6">
       <div className="pointer-events-auto mx-auto w-full max-w-[1160px]">
         <div
-          className={`band-dark relative flex items-center justify-between gap-4 rounded-full border py-2.5 pl-5 pr-2.5 backdrop-blur-[18px] backdrop-saturate-[1.4] transition-[background-color,border-color,box-shadow] duration-300 ${
+          className={`band-dark relative flex items-center justify-between gap-4 rounded-full border py-2.5 pl-5 pr-2.5 backdrop-blur-[18px] backdrop-saturate-[1.4] transition-[background-color,border-color,box-shadow] duration-250 ${
             // Translucent only while it floats over the home hero's teal panel.
             scrolled || !isHome
               ? "border-line-strong !bg-teal/90 shadow-[0_18px_40px_-18px_rgba(7,34,51,0.6)]"
@@ -232,7 +214,7 @@ export default function Header() {
           <Link
             href="/#home"
             aria-label={`${profile.name} — home`}
-            className="inline-flex items-center whitespace-nowrap font-display text-[20px] font-bold tracking-[-0.04em] text-pearl"
+            className="inline-flex items-center whitespace-nowrap font-display text-xl font-bold tracking-[-0.04em] text-pearl"
           >
             {profile.firstName}
             <span className="text-lime">.</span>
@@ -240,7 +222,24 @@ export default function Header() {
 
           <SpotlightLinks isLinkActive={isLinkActive} />
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <Link
+              href="/resume"
+              prefetch={false}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Résumé PDF (opens in a new tab)"
+              className={`${iconBtn} md:!hidden`}
+            >
+              <FiFileText size={15} aria-hidden />
+            </Link>
+            <a
+              href={`mailto:${profile.email}`}
+              aria-label={`Email ${profile.email}`}
+              className={`${iconBtn} sm:!hidden`}
+            >
+              <FiMail size={15} aria-hidden />
+            </a>
             <a
               href={profile.github}
               target="_blank"
@@ -264,14 +263,14 @@ export default function Header() {
               prefetch={false}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden h-10 items-center gap-1.5 rounded-full border border-line px-4 text-[13.5px] font-[600] text-pearl transition-colors duration-200 hover:border-lime hover:text-lime md:inline-flex"
+              className="hidden h-10 items-center gap-1.5 rounded-full border border-line px-4 text-sm font-[600] text-pearl transition-colors duration-200 hover:border-lime hover:text-lime md:inline-flex"
             >
               Résumé
               <span className="sr-only">(opens in a new tab)</span>
             </Link>
             <Link
               href="/#contact"
-              className="group inline-flex h-10 items-center gap-1.5 rounded-full bg-lime px-4 text-[13.5px] font-[650] text-teal transition-transform duration-200 hover:-translate-y-0.5"
+              className="group hidden h-10 items-center gap-1.5 rounded-full bg-lime px-4 sm:inline-flex text-sm font-[650] text-teal transition-transform duration-200 hover:-translate-y-0.5"
             >
               Let&rsquo;s talk
               <FiArrowUpRight
@@ -312,7 +311,7 @@ export default function Header() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.22, ease: "easeOut" }}
-            className="band-dark pointer-events-auto fixed left-4 right-4 top-[calc(var(--header-h)+1.75rem)] z-[99] max-h-[calc(100dvh-var(--header-h)-3rem)] overflow-y-auto rounded-[28px] border border-line pb-6 shadow-[0_30px_60px_-20px_rgba(7,34,51,0.7)]"
+            className="band-dark pointer-events-auto fixed left-4 right-4 top-[calc(var(--header-h)+1.75rem)] z-[99] max-h-[calc(100dvh-var(--header-h)-3rem)] overflow-y-auto rounded-2xl border border-line pb-6 shadow-[0_30px_60px_-20px_rgba(7,34,51,0.7)]"
           >
             <nav aria-label="Sections" className="py-4">
               {navLinks.map((l, i) => {
@@ -323,12 +322,12 @@ export default function Header() {
                     href={l.href}
                     onClick={() => setMenuOpen(false)}
                     aria-current={isActive ? "page" : undefined}
-                    className={`mx-3 flex items-baseline gap-3 rounded-[16px] px-4 py-2 font-display text-[28px] font-semibold tracking-[-0.03em] transition-colors duration-200 ${
+                    className={`mx-3 flex items-baseline gap-3 rounded-lg px-4 py-2 font-display text-3xl font-semibold tracking-[-0.03em] transition-colors duration-200 ${
                       isActive ? "bg-lime text-teal" : "text-pearl hover:bg-line"
                     }`}
                   >
                     <span
-                      className={`font-mono text-[11px] font-normal tracking-normal ${
+                      className={`font-mono text-2xs font-normal tracking-normal ${
                         isActive ? "text-teal/70" : "text-faint"
                       }`}
                     >
@@ -345,7 +344,7 @@ export default function Header() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMenuOpen(false)}
-              className="mx-6 mt-2 inline-flex items-center gap-1.5 rounded-full border border-line-strong px-4 py-2 text-[13.5px] font-[650] text-pearl transition-colors duration-200 hover:border-lime hover:text-lime"
+              className="mx-6 mt-2 inline-flex items-center gap-1.5 rounded-full border border-line-strong px-4 py-2 text-sm font-[650] text-pearl transition-colors duration-200 hover:border-lime hover:text-lime"
             >
               Download résumé <FiArrowUpRight size={14} aria-hidden />
             </Link>

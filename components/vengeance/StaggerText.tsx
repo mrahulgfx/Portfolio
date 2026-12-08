@@ -53,7 +53,7 @@ export default function StaggerText({
             className="inline-block will-change-transform"
             variants={{
               hidden: { y: "110%" },
-              show: { y: "0%", transition: { duration: 0.7, ease: EASE } },
+              show: { y: "0%", transition: { duration: 0.25, ease: EASE } },
             }}
           >
             {divideBy === "letter"

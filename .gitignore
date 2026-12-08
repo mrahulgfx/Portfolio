@@ -30,3 +30,7 @@ next-env.d.ts
 dev.log
 server.log
 *.local.log
+
+# Raw full-page audit screenshots (side-by-sides in docs/audit are committed)
+docs/audit/before/
+docs/audit/after/

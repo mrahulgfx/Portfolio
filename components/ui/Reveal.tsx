@@ -20,7 +20,7 @@ type RevealProps = {
 export function Reveal({
   children,
   delay = 0,
-  y = 22,
+  y = 12,
   className,
   as = "div",
   ...attrs
@@ -41,7 +41,7 @@ export function Reveal({
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "0px 0px -40px 0px", amount: 0.12 }}
-      transition={{ duration: reduce ? 0 : 0.6, ease: "easeOut", delay }}
+      transition={{ duration: reduce ? 0 : 0.25, ease: "easeOut", delay }}
     >
       {children}
     </Comp>

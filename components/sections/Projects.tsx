@@ -143,7 +143,7 @@ const mockups = {
 
 /* ---------- shared card bits ---------- */
 const ease =
-  "transition-[border-color,background-color,color,transform,box-shadow] duration-300 ease-[cubic-bezier(.25,.8,.25,1)]";
+  "transition-[border-color,background-color,color,transform,box-shadow] duration-250 ease-[cubic-bezier(.25,.8,.25,1)]";
 
 export function StatusBadge({
   project,
@@ -239,7 +239,7 @@ export function ActionRow({
   className?: string;
 }) {
   const buttonCls =
-    "group/link inline-flex items-center gap-1.5 rounded-full border border-line-strong px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.06em] text-ink transition-colors duration-200 hover:border-lime hover:bg-lime hover:text-teal";
+    "group/link inline-flex items-center gap-1.5 rounded-full border border-line-strong px-3 py-1.5 font-mono text-2xs uppercase tracking-[0.06em] text-ink transition-colors duration-200 hover:border-lime hover:bg-lime hover:text-teal";
 
   const items: ReactElement[] = [];
 
@@ -345,45 +345,45 @@ function ProjectIndex() {
                 {/* lime curtain */}
                 <span
                   aria-hidden
-                  className="absolute inset-x-[-12px] inset-y-0 -z-10 origin-bottom scale-y-0 rounded-[18px] bg-lime transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] lg:group-hover:scale-y-100"
+                  className="absolute inset-x-[-12px] inset-y-0 -z-10 origin-bottom scale-y-0 rounded-xl bg-lime transition-transform duration-250 lg:group-hover:scale-y-100"
                 />
 
                 {/* Hidden only where the cursor preview exists (fine pointer, ≥1024px); touch tablets keep it. */}
                 <ProjectScreen
                   project={p}
                   compact
-                  className="rounded-[18px] border border-line lg:col-span-full [@media(hover:hover)_and_(pointer:fine)_and_(min-width:1024px)]:hidden"
+                  className="rounded-xl border border-line lg:col-span-full [@media(hover:hover)_and_(pointer:fine)_and_(min-width:1024px)]:hidden"
                 />
 
-                <span className="kicker tabular-nums text-faint transition-colors duration-300 lg:group-hover:text-teal/60">
+                <span className="kicker tabular-nums text-faint transition-colors duration-250 lg:group-hover:text-teal/60">
                   {String(i + 1).padStart(2, "0")}
                 </span>
 
                 <div className="min-w-0">
-                  <h3 className="font-display text-[clamp(34px,5vw,64px)] font-semibold leading-[0.95] tracking-[-0.045em] text-ink transition-[color,transform] duration-500 ease-[cubic-bezier(.22,1,.36,1)] lg:group-hover:translate-x-2 lg:group-hover:text-teal">
+                  <h3 className="font-display text-[clamp(34px,5vw,64px)] font-semibold leading-[0.95] tracking-[-0.045em] text-ink transition-[color,transform] duration-250 lg:group-hover:translate-x-2 lg:group-hover:text-teal">
                     {/* The title link stretches over the whole row. */}
                     <Link
                       href={href}
                       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                      className="stretched-link outline-none focus-visible:underline"
+                      className="stretched-link outline-none focus-visible:underline focus-visible:after:rounded-xl focus-visible:after:ring-2 focus-visible:after:ring-lime"
                     >
                       {p.title}
                     </Link>
                   </h3>
-                  <p className="mt-2 text-[15px] font-[550] text-accent-strong transition-colors duration-300 lg:group-hover:text-teal">
+                  <p className="mt-2 text-base font-[550] text-accent-strong transition-colors duration-250 lg:group-hover:text-teal">
                     {p.subtitle}
                   </p>
                 </div>
 
                 <div className="min-w-0">
-                  <p className="mb-4 line-clamp-3 text-[14px] leading-relaxed text-ink-2 transition-colors duration-300 lg:group-hover:text-teal/80">
+                  <p className="mb-4 line-clamp-3 text-sm leading-relaxed text-ink-2 transition-colors duration-250 lg:group-hover:text-teal/80">
                     {p.desc}
                   </p>
                   <ul className="flex flex-wrap gap-1.5">
                     {p.tech.slice(0, 4).map((t) => (
                       <li
                         key={t.label}
-                        className="rounded-full border border-line-strong px-2.5 py-1 text-[11.5px] font-[550] leading-none text-ink-2 transition-colors duration-300 lg:group-hover:border-teal/30 lg:group-hover:text-teal"
+                        className="rounded-full border border-line-strong px-2.5 py-1 text-2xs font-[550] leading-none text-ink-2 transition-colors duration-250 lg:group-hover:border-teal/30 lg:group-hover:text-teal"
                       >
                         {t.label}
                       </li>
@@ -392,8 +392,8 @@ function ProjectIndex() {
                 </div>
 
                 <div className="flex items-center justify-between gap-3 lg:flex-col lg:items-end">
-                  <StatusBadge project={p} className="transition-colors duration-300 lg:group-hover:text-teal" />
-                  <span className="grid h-12 w-12 place-items-center rounded-full border border-line-strong text-ink transition-all duration-500 lg:group-hover:rotate-[-45deg] lg:group-hover:border-teal lg:group-hover:bg-teal lg:group-hover:text-lime">
+                  <StatusBadge project={p} className="transition-colors duration-250 lg:group-hover:text-teal" />
+                  <span className="grid h-12 w-12 place-items-center rounded-full border border-line-strong text-ink transition-all duration-250 lg:group-hover:rotate-[-45deg] lg:group-hover:border-teal lg:group-hover:bg-teal lg:group-hover:text-lime">
                     <FaArrowRight size={14} aria-hidden />
                   </span>
                 </div>
@@ -414,7 +414,7 @@ function ProjectIndex() {
             exit={{ opacity: 0, scale: 0.85, rotate: -6 }}
             transition={{ duration: reduce ? 0 : 0.2, ease: "easeOut" }}
             style={{ x: sx, y: sy }}
-            className="pointer-events-none fixed left-0 top-0 z-[90] w-[380px] overflow-hidden rounded-[20px] border-4 border-teal bg-teal shadow-[0_40px_80px_-30px_rgba(0,0,0,0.6)]"
+            className="pointer-events-none fixed left-0 top-0 z-[90] w-[380px] overflow-hidden rounded-xl border-4 border-teal bg-teal shadow-[0_40px_80px_-30px_rgba(0,0,0,0.6)]"
           >
             <AnimatePresence mode="popLayout" initial={false}>
               <motion.div
@@ -439,7 +439,7 @@ export default function Projects() {
   const design = current.filter((p) => p.status === "design").length;
   return (
     <section id="projects" className="px-3 sm:px-4">
-      <div className="band-dark topo-dark relative overflow-hidden rounded-[28px] py-24 max-sm:py-16 sm:rounded-[36px]">
+      <div className="band-dark topo-dark relative overflow-hidden rounded-2xl py-24 max-sm:py-16 sm:rounded-3xl">
         <div className="shell relative">
           <SectionHead
             index="02"
@@ -454,7 +454,7 @@ export default function Projects() {
           <div className="mt-12 flex flex-wrap items-center justify-between gap-6">
             <Link
               href="/projects"
-              className="group inline-flex items-center gap-2 rounded-full bg-lime px-6 py-3 text-[14px] font-[650] text-teal transition-transform duration-200 hover:-translate-y-0.5"
+              className="group inline-flex items-center gap-2 rounded-full bg-lime px-6 py-3 text-sm font-[650] text-teal transition-transform duration-200 hover:-translate-y-0.5"
             >
               All projects &amp; case studies
               <FaArrowRight size={11} aria-hidden className="transition-transform duration-200 group-hover:translate-x-1" />

@@ -4,7 +4,8 @@ import { PiStarFourFill } from "react-icons/pi";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { FiArrowDownRight, FiArrowUpRight } from "react-icons/fi";
+import { FiArrowDownRight, FiArrowUpRight, FiMail } from "react-icons/fi";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { experience, profile } from "@/lib/data";
 import { TECH_ICONS } from "@/lib/techIcons";
 import StaggerText from "@/components/vengeance/StaggerText";
@@ -66,7 +67,7 @@ export default function Hero() {
   const fade = (delay: number) => ({
     initial: reduce ? false : { opacity: 0, y: 18 },
     animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.6, delay, ease: "easeOut" as const },
+    transition: { duration: 0.25, delay: delay / 3, ease: "easeOut" as const },
   });
 
   const titlesHeld = experience[0]?.progression?.length ?? 1;
@@ -81,14 +82,9 @@ export default function Hero() {
         style={{ marginTop: "calc(-1 * (var(--header-h) + 8px))" }}
       >
         <div
-          className="band-dark topo-dark relative overflow-hidden rounded-[28px] sm:rounded-[36px]"
+          className="band-dark topo-dark relative overflow-hidden rounded-2xl sm:rounded-3xl"
           style={{ overflowX: "clip" }}
         >
-          <div
-            aria-hidden
-            className="pointer-events-none absolute -right-[10%] top-[20%] h-[70%] w-[60%] rounded-full bg-[radial-gradient(closest-side,rgba(185,241,47,0.13),transparent)]"
-          />
-
           {/* Padding lives on this wrapper: the global .shell rule would override it. */}
           <div className="relative z-10 pb-6 pt-[calc(var(--header-h)+56px)] lg:pt-[calc(var(--header-h)+64px)]">
             <div className="shell">
@@ -98,7 +94,7 @@ export default function Hero() {
                 className="mb-6 flex flex-wrap items-center justify-between gap-3"
               >
                 {profile.availability.open && (
-                  <p className="inline-flex max-w-full items-center gap-2.5 rounded-full bg-accent px-3.5 py-1.5 text-[12.5px] font-[650] text-accent-text">
+                  <p className="inline-flex max-w-full items-center gap-2.5 rounded-full bg-accent px-3.5 py-1.5 text-xs font-[650] text-accent-text">
                     <span className="avail-dot text-teal" aria-hidden />
                     <span className="sm:hidden">{profile.availability.shortLabel}</span>
                     <span className="hidden sm:inline">{profile.availability.openLabel}</span>
@@ -142,10 +138,10 @@ export default function Hero() {
                   <motion.div {...fade(0.85)} className="mt-9 flex flex-wrap gap-3">
                     <Link
                       href="#projects"
-                      className="group inline-flex items-center gap-2 rounded-full bg-accent py-3 pl-6 pr-3 text-[15px] font-[650] text-accent-text transition-transform duration-200 hover:-translate-y-0.5"
+                      className="group inline-flex items-center gap-2 rounded-full bg-accent py-3 pl-6 pr-3 text-base font-[650] text-accent-text transition-transform duration-200 hover:-translate-y-0.5"
                     >
                       See my work
-                      <span className="grid h-8 w-8 place-items-center rounded-full bg-teal text-lime transition-transform duration-300 group-hover:rotate-[-45deg]">
+                      <span className="grid h-8 w-8 place-items-center rounded-full bg-teal text-lime transition-transform duration-250 group-hover:rotate-[-45deg]">
                         <FiArrowDownRight size={16} aria-hidden />
                       </span>
                     </Link>
@@ -154,12 +150,33 @@ export default function Hero() {
                       prefetch={false}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full border border-line-strong px-6 py-3 text-[15px] font-[600] text-ink transition-colors duration-200 hover:border-lime hover:text-lime"
+                      className="inline-flex items-center gap-2 rounded-full border border-line-strong px-6 py-3 text-base font-[600] text-ink transition-colors duration-200 hover:border-lime hover:text-lime"
                     >
                       Résumé
                       <FiArrowUpRight size={15} aria-hidden />
                     </Link>
                   </motion.div>
+
+                  {/* One tap to each contact channel; min-h-11 keeps a 44px tap target. */}
+                  <motion.ul {...fade(0.95)} aria-label="Contact" className="mt-5 flex flex-wrap gap-x-6">
+                    {[
+                      { href: `mailto:${profile.email}`, label: "Email", Icon: FiMail, external: false },
+                      { href: profile.linkedin, label: "LinkedIn", Icon: FaLinkedin, external: true },
+                      { href: profile.github, label: "GitHub", Icon: FaGithub, external: true },
+                    ].map(({ href, label, Icon, external }) => (
+                      <li key={label}>
+                        <a
+                          href={href}
+                          {...(external && { target: "_blank", rel: "noopener noreferrer" })}
+                          className="inline-flex min-h-11 items-center gap-2 text-base font-[550] text-ink-2 underline-offset-4 transition-colors duration-[var(--dur)] ease-[var(--ease)] hover:text-lime hover:underline focus-visible:text-lime"
+                        >
+                          <Icon size={15} aria-hidden />
+                          {label}
+                          {external && <span className="sr-only">(opens in a new tab)</span>}
+                        </a>
+                      </li>
+                    ))}
+                  </motion.ul>
                 </div>
 
                 {/* 3D: the full stack, layer by layer */}
@@ -168,7 +185,7 @@ export default function Hero() {
                   aria-hidden
                   initial={reduce ? false : { opacity: 0 }}
                   animate={{ opacity: 1 }}
-                  transition={{ duration: 0.9, delay: 0.3, ease: "easeOut" }}
+                  transition={{ duration: 0.25, delay: 0.1, ease: "easeOut" }}
                   className="relative mx-auto aspect-square w-full max-w-[560px] will-change-transform"
                 >
                   <HeroVisual />
@@ -217,10 +234,10 @@ export default function Hero() {
               <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden className="fill-teal">
                 <path d={t.path} />
               </svg>
-              <span className="whitespace-nowrap font-display text-[22px] font-semibold tracking-[-0.02em]">
+              <span className="whitespace-nowrap font-display text-2xl font-semibold tracking-[-0.02em]">
                 {t.name}
               </span>
-              <span aria-hidden className="ml-7 text-[18px]">
+              <span aria-hidden className="ml-7 text-lg">
                 <PiStarFourFill aria-hidden size="1em" />
               </span>
             </span>

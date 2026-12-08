@@ -20,14 +20,14 @@ const Letter = memo(function Letter({ char }: { char: string }) {
           y: 0,
           opacity: 1,
           filter: "blur(0px)",
-          transition: { duration: 0.5, ease: [0.2, 0.65, 0.3, 0.9] },
+          transition: { duration: 0.25, ease: [0.2, 0.65, 0.3, 0.9] },
         },
         exit: {
           rotateX: -90,
           y: -14,
           opacity: 0,
           filter: "blur(6px)",
-          transition: { duration: 0.32, ease: "easeIn" },
+          transition: { duration: 0.2, ease: "easeIn" },
         },
       }}
       className="inline-block"

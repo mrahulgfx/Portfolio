@@ -40,7 +40,7 @@ export async function generateMetadata({
   };
 }
 
-const eyebrow = "font-ui text-[10.5px] font-[650] uppercase tracking-[0.16em] text-faint";
+const eyebrow = "font-ui text-2xs font-[650] uppercase tracking-[0.16em] text-faint";
 
 /** Layers grouped by tier, top (client) to bottom (data / external services). */
 function Architecture({ layers }: { layers: CaseStudy["architecture"] }) {
@@ -73,15 +73,15 @@ function Architecture({ layers }: { layers: CaseStudy["architecture"] }) {
             {tier.map((l) => (
               <div
                 key={l.layer}
-                className="rounded-[14px] border border-line bg-elev px-5 py-4 shadow-card"
+                className="rounded-lg border border-line bg-elev px-5 py-4 shadow-card"
               >
                 {l.protocol && (
-                  <p className="mb-2 text-[12px] font-[550] text-accent-strong">via {l.protocol}</p>
+                  <p className="mb-2 text-xs font-[550] text-accent-strong">via {l.protocol}</p>
                 )}
-                <p className="font-display text-[18px] font-medium leading-snug text-ink">
+                <p className="font-display text-lg font-medium leading-snug text-ink">
                   {l.layer}
                 </p>
-                <p className="mt-1 text-[13.5px] leading-relaxed text-muted">{l.detail}</p>
+                <p className="mt-1 text-sm leading-relaxed text-muted">{l.detail}</p>
               </div>
             ))}
           </div>
@@ -106,24 +106,24 @@ function Section({
         <span className="font-ui text-xs font-semibold tabular-nums tracking-[0.08em] text-faint">
           {String(n).padStart(2, "0")}
         </span>
-        <h2 className="font-display text-[28px] font-medium tracking-tight text-ink max-sm:text-[23px]">
+        <h2 className="font-display text-3xl font-medium tracking-tight text-ink max-sm:text-2xl">
           {title}
         </h2>
       </div>
-      <div className="text-[16.5px] leading-relaxed text-ink-2">{children}</div>
+      <div className="text-base leading-relaxed text-ink-2">{children}</div>
     </section>
   );
 }
 
 function TitledList({ items }: { items: { title: string; body: string }[] }) {
   return (
-    <dl className="grid gap-4 md:grid-cols-2">
+    <dl className="grid border-t border-line md:grid-cols-2 md:gap-x-10">
       {items.map((d) => (
-        <div key={d.title} className="rounded-[14px] border border-line bg-elev/60 p-5">
-          <dt className="mb-1.5 font-ui text-[15.5px] font-semibold leading-snug text-ink">
+        <div key={d.title} className="border-b border-line py-5">
+          <dt className="mb-1.5 font-ui text-base font-semibold leading-snug text-ink">
             {d.title}
           </dt>
-          <dd className="text-[14.5px] leading-relaxed text-ink-2">{d.body}</dd>
+          <dd className="text-sm leading-relaxed text-ink-2">{d.body}</dd>
         </div>
       ))}
     </dl>
@@ -132,7 +132,7 @@ function TitledList({ items }: { items: { title: string; body: string }[] }) {
 
 function LinkButtons({ cs }: { cs: CaseStudy }) {
   if (!cs.links.length) {
-    return cs.linksNote ? <p className="text-[14px] text-faint">{cs.linksNote}</p> : null;
+    return cs.linksNote ? <p className="text-sm text-faint">{cs.linksNote}</p> : null;
   }
   return (
     <div className="flex flex-wrap gap-3">
@@ -203,7 +203,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           <p className="mt-3 text-[clamp(18px,2.2vw,22px)] font-[550] text-accent-strong">
             {cs.subtitle}
           </p>
-          <p className="mt-6 max-w-[46em] text-[17.5px] leading-relaxed text-ink-2">
+          <p className="mt-6 max-w-[46em] text-lg leading-relaxed text-ink-2">
             {cs.overview}
           </p>
 
@@ -221,7 +221,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         </div>
 
         {project && (
-          <div className="mb-14 overflow-hidden rounded-[22px] border border-line bg-elev shadow-card">
+          <div className="mb-14 overflow-hidden rounded-xl border border-line bg-elev shadow-card">
             <ProjectScreen project={project} />
           </div>
         )}
@@ -239,7 +239,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             <Section n={num()} title={design ? "What it will do" : "What it does"}>
               <ul className="grid gap-x-8 gap-y-3 sm:grid-cols-2">
                 {cs.features.map((f) => (
-                  <li key={f} className="flex items-start gap-3 text-[15.5px]">
+                  <li key={f} className="flex items-start gap-3 text-base">
                     <span
                       aria-hidden
                       className="mt-[3px] grid h-5 w-5 shrink-0 place-items-center rounded-full bg-accent-soft text-accent-strong"
@@ -256,7 +256,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           <Section n={num()} title={design ? "Planned architecture" : "Architecture"}>
             <Architecture layers={cs.architecture} />
             {design && (
-              <p className="mt-4 text-[13px] italic text-faint">
+              <p className="mt-4 text-sm italic text-faint">
                 Proposed architecture — not built yet.
               </p>
             )}
@@ -274,8 +274,8 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             {design ? (
               <ol className="grid gap-3">
                 {cs.next.map((step, i) => (
-                  <li key={step} className="flex items-center gap-4 text-[15.5px]">
-                    <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-line-strong font-ui text-[12px] font-[650] tabular-nums text-ink-2">
+                  <li key={step} className="flex items-center gap-4 text-base">
+                    <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-line-strong font-ui text-xs font-[650] tabular-nums text-ink-2">
                       {i + 1}
                     </span>
                     {step}
@@ -306,15 +306,15 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           {prev ? (
             <Link
               href={`/projects/${prev.slug}`}
-              className="group rounded-[14px] border border-line bg-elev p-5 transition-colors duration-200 hover:border-accent"
+              className="group rounded-lg border border-line bg-elev p-5 transition-colors duration-200 hover:border-accent"
             >
               <span className={`${eyebrow} inline-flex items-center gap-2`}>
                 <ArrowLeft size={10} aria-hidden /> Previous
               </span>
-              <span className="mt-2 block font-display text-[21px] text-ink transition-colors group-hover:text-accent-strong">
+              <span className="mt-2 block font-display text-xl text-ink transition-colors group-hover:text-accent-strong">
                 {prev.title}
               </span>
-              <span className="block text-[13.5px] text-muted">{prev.subtitle}</span>
+              <span className="block text-sm text-muted">{prev.subtitle}</span>
             </Link>
           ) : (
             <span aria-hidden className="hidden sm:block" />
@@ -322,25 +322,25 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           {next ? (
             <Link
               href={`/projects/${next.slug}`}
-              className="group rounded-[14px] border border-line bg-elev p-5 text-right transition-colors duration-200 hover:border-accent"
+              className="group rounded-lg border border-line bg-elev p-5 text-right transition-colors duration-200 hover:border-accent"
             >
               <span className={`${eyebrow} inline-flex items-center gap-2`}>
                 Next <ArrowRight size={10} aria-hidden />
               </span>
-              <span className="mt-2 block font-display text-[21px] text-ink transition-colors group-hover:text-accent-strong">
+              <span className="mt-2 block font-display text-xl text-ink transition-colors group-hover:text-accent-strong">
                 {next.title}
               </span>
-              <span className="block text-[13.5px] text-muted">{next.subtitle}</span>
+              <span className="block text-sm text-muted">{next.subtitle}</span>
             </Link>
           ) : (
             <Link
               href="/projects"
-              className="group flex flex-col justify-center rounded-[14px] border border-line bg-elev p-5 text-right transition-colors duration-200 hover:border-accent"
+              className="group flex flex-col justify-center rounded-lg border border-line bg-elev p-5 text-right transition-colors duration-200 hover:border-accent"
             >
               <span className={`${eyebrow} inline-flex items-center justify-end gap-2`}>
                 All projects <ArrowRight size={10} aria-hidden />
               </span>
-              <span className="mt-2 block font-display text-[21px] text-ink transition-colors group-hover:text-accent-strong">
+              <span className="mt-2 block font-display text-xl text-ink transition-colors group-hover:text-accent-strong">
                 Back to the full list
               </span>
             </Link>

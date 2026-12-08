@@ -21,7 +21,7 @@ function AtAGlance() {
       <div className="flex items-center justify-between gap-3 border-b border-line px-6 py-4">
         <p className={eyebrow}>At a glance</p>
         {profile.availability.open && (
-          <span className="inline-flex items-center gap-2 rounded-full bg-lime px-2.5 py-1 text-[11px] font-[650] text-teal">
+          <span className="inline-flex items-center gap-2 rounded-full bg-lime px-2.5 py-1 text-2xs font-[650] text-teal">
             <span aria-hidden className="avail-dot" />
             Available
           </span>
@@ -31,17 +31,17 @@ function AtAGlance() {
       {/* Headline numbers */}
       <div className="grid grid-cols-2 divide-x divide-line border-b border-line">
         <div className="px-6 py-5">
-          <p className="font-display text-[40px] font-semibold leading-none tracking-[-0.04em] text-ink">
+          <p className="font-display text-4xl font-semibold leading-none tracking-[-0.04em] text-ink">
             {profile.experienceYears}
-            <span className="ml-1 font-ui text-[13px] font-[550] tracking-normal text-muted">yrs</span>
+            <span className="ml-1 font-ui text-sm font-[550] tracking-normal text-muted">yrs</span>
           </p>
-          <p className="mt-2 text-[12px] leading-snug text-muted">Experience</p>
+          <p className="mt-2 text-xs leading-snug text-muted">Experience</p>
         </div>
         <div className="px-6 py-5">
-          <p className="font-display text-[40px] font-semibold leading-none tracking-[-0.04em] text-ink">
+          <p className="font-display text-4xl font-semibold leading-none tracking-[-0.04em] text-ink">
             {titlesHeld}
           </p>
-          <p className="mt-2 text-[12px] leading-snug text-muted">Roles at {latest.org.split(" ")[0]}</p>
+          <p className="mt-2 text-xs leading-snug text-muted">Roles at {latest.org.split(" ")[0]}</p>
         </div>
       </div>
 
@@ -49,16 +49,16 @@ function AtAGlance() {
       <dl className="grid gap-4 px-6 py-5">
         <div>
           <dt className={eyebrow}>Latest role</dt>
-          <dd className="mt-1.5 text-[14.5px] font-[600] leading-snug text-ink">{latest.role}</dd>
-          <dd className="text-[14px] font-[550] text-accent-strong">{latest.org}</dd>
+          <dd className="mt-1.5 text-sm font-[600] leading-snug text-ink">{latest.role}</dd>
+          <dd className="text-sm font-[550] text-accent-strong">{latest.org}</dd>
         </div>
         <div>
           <dt className={eyebrow}>Based in</dt>
-          <dd className="mt-1.5 text-[14px] font-[550] text-ink">{profile.location}</dd>
+          <dd className="mt-1.5 text-sm font-[550] text-ink">{profile.location}</dd>
         </div>
         <div>
           <dt className={eyebrow}>Open to</dt>
-          <dd className="mt-1.5 text-[14px] font-[550] text-ink">{profile.workModes}</dd>
+          <dd className="mt-1.5 text-sm font-[550] text-ink">{profile.workModes}</dd>
         </div>
       </dl>
 
@@ -68,7 +68,7 @@ function AtAGlance() {
         prefetch={false}
         target="_blank"
         rel="noopener noreferrer"
-        className="group flex items-center justify-between border-t border-line px-6 py-4 text-[13.5px] font-[650] text-ink transition-colors duration-200 hover:bg-lime hover:text-teal focus-visible:bg-lime focus-visible:text-teal focus-visible:outline-none"
+        className="group flex items-center justify-between border-t border-line px-6 py-4 text-sm font-[650] text-ink transition-colors duration-200 hover:bg-lime hover:text-teal focus-visible:bg-lime focus-visible:text-teal focus-visible:outline-none"
       >
         View full résumé
         <FaArrowRight

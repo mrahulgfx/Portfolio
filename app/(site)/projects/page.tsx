@@ -53,28 +53,28 @@ export default async function ProjectsPage({
   const card = (p: Project) => (
     <article
       key={p.id}
-      className="group flex flex-col overflow-hidden rounded-[18px] border border-line bg-elev transition-colors duration-300 hover:border-line-strong"
+      className="group flex flex-col overflow-hidden rounded-xl border border-line bg-elev transition-colors duration-250 hover:border-line-strong"
     >
       <ProjectScreen project={p} compact className="border-b border-line" />
       <div className="flex flex-1 flex-col p-6 sm:p-7">
         <div className="mb-5 flex items-center justify-between gap-4">
-          <span className="font-ui text-[10.5px] font-[650] uppercase tracking-[0.16em] text-faint">
+          <span className="font-ui text-2xs font-[650] uppercase tracking-[0.16em] text-faint">
             {String(projects.indexOf(p) + 1).padStart(2, "0")} — {p.title}
           </span>
           <StatusBadge project={p} />
         </div>
 
-        <h3 className="mb-1.5 font-display text-[27px] font-medium leading-tight tracking-[-0.02em] text-ink">
+        <h3 className="mb-1.5 font-display text-3xl font-medium leading-tight tracking-[-0.02em] text-ink">
           {p.subtitle}
         </h3>
-        <p className="mb-5 line-clamp-3 text-[14px] leading-relaxed text-ink-2">
+        <p className="mb-5 line-clamp-3 text-sm leading-relaxed text-ink-2">
           {p.desc}
         </p>
 
         <TechList tech={p.tech} className="mb-5" />
 
         {p.note && (
-          <p className="mb-5 mt-auto font-ui text-[10.5px] font-[600] uppercase tracking-[0.14em] text-faint">
+          <p className="mb-5 mt-auto font-ui text-2xs font-[600] uppercase tracking-[0.14em] text-faint">
             {p.note}
           </p>
         )}
@@ -85,9 +85,9 @@ export default async function ProjectsPage({
   );
 
   return (
-    <div className="py-[92px] max-sm:pt-16 pb-[60px]">
+    <div className="py-24 max-sm:pt-16 pb-15">
       <div className="shell">
-        <nav className="mb-[60px] flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[0.14em] text-muted">
+        <nav className="mb-15 flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[0.14em] text-muted">
           <Link href="/" className="text-ink-2 hover:text-accent-strong transition-colors">
             Home
           </Link>
@@ -102,7 +102,7 @@ export default async function ProjectsPage({
           lede="Full-stack applications, including AI products. Each one demonstrates full-stack thinking from data model to user experience."
         />
 
-        <div className="mb-[44px] flex flex-wrap items-center gap-5 border-b border-line pb-4">
+        <div className="mb-11 flex flex-wrap items-center gap-5 border-b border-line pb-4">
           <Layers size={13} className="text-faint" aria-hidden />
           <div className="flex flex-wrap gap-5">
             {(["all", "live", "design"] as Filter[]).filter((f) => f !== "design" || designCount).map((f) => {
@@ -111,7 +111,7 @@ export default async function ProjectsPage({
                 <Link
                   key={f}
                   href={`/projects?status=${f}`}
-                  className={`border-b pb-1 font-ui text-[11px] font-[650] uppercase tracking-[0.14em] transition-colors duration-200 ${
+                  className={`border-b pb-1 font-ui text-2xs font-[650] uppercase tracking-[0.14em] transition-colors duration-200 ${
                     isActive
                       ? "border-accent text-ink"
                       : "border-transparent text-muted hover:text-ink"
@@ -126,14 +126,14 @@ export default async function ProjectsPage({
 
         {/* Featured */}
         {active === "all" && featured && (
-          <article className="group grid overflow-hidden rounded-[22px] border border-line bg-elev transition-colors duration-300 hover:border-line-strong lg:grid-cols-[1.02fr_1fr]">
+          <article className="group grid overflow-hidden rounded-xl border border-line bg-elev transition-colors duration-250 hover:border-line-strong lg:grid-cols-[1.02fr_1fr]">
             <ProjectScreen
               project={featured}
               className="border-b border-line lg:border-b-0 lg:border-r"
             />
             <div className="flex flex-col p-7 sm:p-10 lg:p-11">
               <div className="mb-7 flex items-center justify-between gap-4">
-                <span className="font-ui text-[10.5px] font-[650] uppercase tracking-[0.16em] text-faint">
+                <span className="font-ui text-2xs font-[650] uppercase tracking-[0.16em] text-faint">
                   01 — {featured.title}
                 </span>
                 <StatusBadge project={featured} />
@@ -148,14 +148,14 @@ export default async function ProjectsPage({
 
               {featured.highlights && (
                 <div className="mb-8 border-t border-line pt-6">
-                  <p className="mb-3 font-ui text-[10.5px] font-[650] uppercase tracking-[0.16em] text-faint">
+                  <p className="mb-3 font-ui text-2xs font-[650] uppercase tracking-[0.16em] text-faint">
                     Engineering
                   </p>
                   <ul className="grid gap-x-7 gap-y-2 sm:grid-cols-2">
                     {featured.highlights.map((h) => (
                       <li
                         key={h}
-                        className="flex items-start gap-2.5 text-[13.5px] leading-relaxed text-ink-2"
+                        className="flex items-start gap-2.5 text-sm leading-relaxed text-ink-2"
                       >
                         <span
                           aria-hidden
@@ -175,7 +175,7 @@ export default async function ProjectsPage({
 
         {/* Grid */}
         <div
-          className={`mt-[60px] grid gap-6 lg:grid-cols-2 ${
+          className={`mt-15 grid gap-6 lg:grid-cols-2 ${
             current.length === 0 ? "min-h-[300px] items-center justify-center" : ""
           }`}
         >
@@ -185,7 +185,7 @@ export default async function ProjectsPage({
         </div>
 
         {earlier.length > 0 && (
-          <section aria-labelledby="earlier-h" className="mt-[72px]">
+          <section aria-labelledby="earlier-h" className="mt-18">
             <h2 id="earlier-h" className="kicker mb-6 border-b border-line pb-4 text-faint">
               Earlier work
             </h2>
@@ -193,7 +193,7 @@ export default async function ProjectsPage({
           </section>
         )}
 
-        <nav className="mt-[60px] flex items-center justify-between border-t border-line pt-[32px] text-sm">
+        <nav className="mt-15 flex items-center justify-between border-t border-line pt-8 text-sm">
           <Link
             href="/"
             className="inline-flex items-center gap-2 text-ink transition-colors hover:text-accent-strong hover:pl-4"
@@ -206,7 +206,7 @@ export default async function ProjectsPage({
             prefetch={false}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full border border-line-strong px-[16px] py-2 text-[13px] font-[650] text-ink transition-all hover:border-ink"
+            className="inline-flex items-center gap-2 rounded-full border border-line-strong px-4 py-2 text-sm font-[650] text-ink transition-all hover:border-ink"
           >
             Download Resume <Layers size={12} />
           </Link>

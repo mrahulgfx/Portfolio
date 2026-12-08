@@ -11,7 +11,7 @@ const courses = experience.filter((j) => j.chip === "Course");
 /** Promotion path within one company: horizontal on desktop, vertical on phones. */
 function Progression({ steps }: { steps: NonNullable<Job["progression"]> }) {
   return (
-    <div className="my-6 rounded-[16px] border border-line bg-bg px-5 py-4">
+    <div className="my-6 border-y border-line py-5">
       <p className={`${eyebrow} mb-4`}>Promotion path</p>
       <ol className="grid gap-4 sm:grid-cols-3 sm:gap-0">
         {steps.map((step, i) => {
@@ -34,13 +34,13 @@ function Progression({ steps }: { steps: NonNullable<Job["progression"]> }) {
               />
               <div className="sm:mt-3">
                 <p
-                  className={`text-[14px] font-[600] leading-snug ${
+                  className={`text-sm font-[600] leading-snug ${
                     latest ? "text-ink" : "text-ink-2"
                   }`}
                 >
                   {step.title}
                 </p>
-                <p className="mt-0.5 text-[12px] text-faint">{step.when}</p>
+                <p className="mt-0.5 text-xs text-faint">{step.when}</p>
               </div>
             </li>
           );
@@ -57,7 +57,7 @@ function Bullets({ points, small = false }: { points: string[]; small?: boolean 
         <li
           key={p}
           className={`relative pl-[22px] leading-relaxed ${
-            small ? "text-[14px] text-ink-2" : "text-[15px]"
+            small ? "text-sm text-ink-2" : "text-base"
           }`}
         >
           <FiArrowRight aria-hidden className="absolute left-0 top-[0.45em] text-faint" size={12} />
@@ -89,7 +89,7 @@ export default function ExperienceTimeline() {
           <Reveal
             as="li"
             key={job.role + job.org}
-            className="rounded-card border border-line bg-elev p-8 transition-shadow duration-300 hover:shadow-lift max-sm:p-6"
+            className="rounded-card border border-line bg-elev p-8 max-sm:p-6"
           >
             <div className="mb-3 flex flex-wrap items-center gap-2.5">
               <Tag size="sm" variant="accent">
@@ -102,10 +102,10 @@ export default function ExperienceTimeline() {
               )}
             </div>
 
-            <h3 className="font-display text-[30px] font-semibold leading-[1.05] tracking-[-0.03em] text-ink max-sm:text-[24px]">
+            <h3 className="font-display text-3xl font-semibold leading-[1.05] tracking-[-0.03em] text-ink max-sm:text-2xl">
               {job.role}
             </h3>
-            <p className="mt-1.5 text-[15px] font-[550] text-muted">{job.org}</p>
+            <p className="mt-1.5 text-base font-[550] text-muted">{job.org}</p>
 
             {job.progression ? <Progression steps={job.progression} /> : <div className="h-5" />}
 
@@ -119,22 +119,22 @@ export default function ExperienceTimeline() {
         <div className="mt-12">
           <div className="mb-5 flex items-baseline justify-between gap-4 border-b border-line pb-3">
             <h3 className={eyebrow}>Courses &amp; training</h3>
-            <span className="text-[12px] text-faint">{courses.length} completed</span>
+            <span className="text-xs text-faint">{courses.length} completed</span>
           </div>
 
-          <ol className="m-0 grid list-none gap-4 p-0">
+          <ol className="m-0 grid list-none divide-y divide-line p-0">
             {courses.map((course, i) => (
               <Reveal
                 as="li"
                 key={course.role + course.org}
                 delay={i * 0.06}
-                className="grid gap-x-8 gap-y-4 rounded-[18px] border border-line bg-elev p-6 shadow-card md:grid-cols-[200px_1fr]"
+                className="grid gap-x-8 gap-y-4 py-6 first:pt-0 md:grid-cols-[200px_1fr]"
               >
                 <div>
-                  <p className="font-display text-[18px] font-semibold leading-snug tracking-[-0.01em] text-ink">
+                  <p className="font-display text-lg font-semibold leading-snug tracking-[-0.01em] text-ink">
                     {course.role}
                   </p>
-                  <p className="text-[14px] font-[550] text-muted">
+                  <p className="text-sm font-[550] text-muted">
                     {course.org}
                   </p>
                   {course.when && (

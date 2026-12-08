@@ -162,7 +162,7 @@ export default function CommandPalette() {
             transition={{ duration: 0.2, ease: "easeOut" }}
             className="w-full max-w-[560px] overflow-hidden rounded-card border border-line-strong bg-elev shadow-lift"
           >
-            <div className="flex items-center gap-3 border-b border-line px-[18px] py-4">
+            <div className="flex items-center gap-3 border-b border-line px-5 py-4">
               <Search size={15} className="shrink-0 text-faint" />
               <input
                 ref={inputRef}
@@ -180,7 +180,7 @@ export default function CommandPalette() {
                 className="flex-1 border-none bg-none text-base text-ink focus:outline-none"
                 style={{ background: "transparent" }}
               />
-              <kbd className="rounded-md border border-line-strong px-2 py-0.5 font-ui text-[11px] text-muted">
+              <kbd className="rounded-md border border-line-strong px-2 py-0.5 font-ui text-2xs text-muted">
                 esc
               </kbd>
             </div>
@@ -205,7 +205,7 @@ export default function CommandPalette() {
                     }`}
                   >
                     <b
-                      className={`text-[14.5px] font-semibold ${
+                      className={`text-sm font-semibold ${
                         i === active ? "text-accent-strong" : "text-ink"
                       }`}
                     >

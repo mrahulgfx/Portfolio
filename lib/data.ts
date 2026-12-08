@@ -40,16 +40,6 @@ export const about = {
     "I enjoy working across the entire development lifecycle — from requirements and architecture to implementation, testing, debugging, and deployment — and I'm increasingly focused on AI-powered products and data-driven systems.",
   ],
   note: "My foundation is a B.Tech in Electrical & Electronics Engineering — where I learned to reason about systems, constraints, and signals. That habit of thinking in systems is what I now apply to software.",
-  focus: [
-    {
-      label: "Disciplines",
-      items: ["Full-stack engineering", "System design", "AI applications"],
-    },
-    {
-      label: "Tools",
-      items: ["Next.js & React", "TypeScript", "PostgreSQL", "Testing & CI/CD"],
-    },
-  ],
 };
 
 export type Job = {
@@ -73,7 +63,7 @@ export const experience: Job[] = [
     org: "Aptus Data Labs",
     progression: [
       { title: "Intern", when: "Jan – Jun 2025" },
-      { title: "Junior Software Engineer", when: "Jul 2025 – Jul 2026" },
+      { title: "Junior Software Engineer", when: "Jul 2025 – Jun 2026" },
       { title: "Full Stack Engineer", when: "Jul – Oct 2026" },
     ],
     points: [
@@ -131,7 +121,7 @@ export const experience: Job[] = [
 export const education = {
   degree: "B.Tech — Electrical & Electronics Engineering",
   org: "Silicon University (formerly SIT), Bhubaneswar",
-  when: "2021 — 2025",
+  when: "Dec 2021 — May 2025",
   cgpa: "7.73 / 10",
 };
 
@@ -372,5 +362,5 @@ export const githubOfflineHomepages = new Set<string>();
 
 export const contact = {
   title: "Let's build something useful.",
-  lede: "I'm always interested in discussing software engineering, full-stack development, interesting technical problems, and opportunities to build impactful products. Available to join immediately — open to on-site, hybrid and remote roles.",
+  lede: "Hiring for a software or full-stack role? I can join immediately, on-site, hybrid or remote. Email is the fastest way to reach me.",
 };
