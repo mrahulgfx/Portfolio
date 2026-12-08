@@ -12,6 +12,7 @@
 | Removed the "At a glance" panel, which repeated the hero stats; the timeline now uses the full width | Experience | `components/sections/Experience.tsx` |
 | AI is no longer marked "Exploring": it comes second in Skills and lists real AI work | Skills | `lib/data.ts`, `components/sections/Skills.tsx` |
 | SupportIQ shows "35 tests · CI runs lint, typecheck, tests and build on every push", the count from its latest CI run. No other repo has CI, so no other project shows the line | Home, /projects, SupportIQ case study | `lib/data.ts`, `components/sections/Projects.tsx` |
+| SupportIQ image shows the product working: the team inbox with an AI answer, its cited source, confidence and triage (it showed the landing page) | Home, /projects, SupportIQ case study | `public/projects/supportiq-inbox.webp` (replaces `supportiq.webp`), `lib/data.ts` |
 | Demo Dashboard button (opens the login with the public demo account filled in) | SupportIQ case study | `lib/caseStudies.ts` |
 
 ## 2026-12-08 — Real project screenshots

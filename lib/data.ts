@@ -181,8 +181,8 @@ export const projects: Project[] = [
     caseStudy: "supportiq",
     // Vitest output of CI run 45549782478 on main (ed1df28), 2026-11-25. Recount when tests change.
     checks: "35 tests · CI runs lint, typecheck, tests and build on every push",
-    // Real screenshot of the live landing page, 2026-12-08.
-    image: "/projects/supportiq.webp",
+    // Live demo inbox: an AI answer with its cited source, confidence and triage (2026-12-09).
+    image: "/projects/supportiq-inbox.webp",
     mockup: "chatbot",
   },
   {
