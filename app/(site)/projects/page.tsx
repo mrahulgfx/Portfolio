@@ -5,6 +5,7 @@ import { MdLayers as Layers } from "react-icons/md";
 import SectionHead from "@/components/ui/SectionHead";
 import {
   ActionRow,
+  ChecksLine,
   ProjectScreen,
   StatusBadge,
   TechList,
@@ -29,7 +30,7 @@ type Filter = "all" | "live" | "design";
 
 const filterLabels: Record<Filter, string> = {
   all: "All projects",
-  live: "Shipped",
+  live: "Built",
   design: "In design",
 };
 
@@ -72,6 +73,7 @@ export default async function ProjectsPage({
         </p>
 
         <TechList tech={p.tech} className="mb-5" />
+        <ChecksLine project={p} className="mb-5" />
 
         {p.note && (
           <p className="mb-5 mt-auto font-ui text-2xs font-[600] uppercase tracking-[0.14em] text-faint">
@@ -97,11 +99,13 @@ export default async function ProjectsPage({
 
         <SectionHead
           label="Projects"
-          meta={`${listed.length} listed · ${projects.filter((p) => p.status === "live").length} shipped${designCount ? ` · ${designCount} in design` : ""}`}
+          meta={`${current.length} projects${earlier.length ? ` · ${earlier.length} earlier` : ""}${designCount ? ` · ${designCount} in design` : ""}`}
           title="Things I've engineered."
           lede="Full-stack applications, including AI products. Each one demonstrates full-stack thinking from data model to user experience."
         />
 
+        {/* Filters only earn their place once something is in design; until then "All" and "Built" list the same projects. */}
+        {designCount > 0 && (
         <div className="mb-11 flex flex-wrap items-center gap-5 border-b border-line pb-4">
           <Layers size={13} className="text-faint" aria-hidden />
           <div className="flex flex-wrap gap-5">
@@ -123,6 +127,7 @@ export default async function ProjectsPage({
             })}
           </div>
         </div>
+        )}
 
         {/* Featured */}
         {active === "all" && featured && (
@@ -145,6 +150,7 @@ export default async function ProjectsPage({
               <p className="mb-7 max-w-[46ch] leading-relaxed text-ink-2">{featured.desc}</p>
 
               <TechList tech={featured.tech} className="mb-7" />
+              <ChecksLine project={featured} className="-mt-3 mb-7" />
 
               {featured.highlights && (
                 <div className="mb-8 border-t border-line pt-6">

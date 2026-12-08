@@ -2,7 +2,6 @@ export type CaseStudy = {
   slug: string;
   title: string;
   subtitle: string;
-  status: string;
   tech: string[];
   overview: string;
   problem: string;
@@ -32,7 +31,6 @@ export const caseStudies: CaseStudy[] = [
     slug: "cinepulse",
     title: "CinePulse",
     subtitle: "Movie discovery & watchlist platform",
-    status: "Production",
     tech: ["React 19", "Express 5", "PostgreSQL", "Prisma 7", "JWT Auth", "Zod"],
     overview:
       "A full-stack platform where users discover films, manage personal watchlists across four states, rate with stars, and analyse their viewing habits — a React SPA over a Node.js REST API with PostgreSQL persistence.",
@@ -111,7 +109,6 @@ export const caseStudies: CaseStudy[] = [
     slug: "pharmacy",
     title: "Pharvia",
     subtitle: "Online pharmacy storefront",
-    status: "Shipped",
     tech: ["React", "Node.js", "Express", "MongoDB", "JWT", "Vercel"],
     overview:
       "A category-driven pharmacy storefront: medicine catalog with search, cart management, pincode serviceability checks, and JWT-secured authentication — React frontend over an Express API, deployed to production.",
@@ -185,7 +182,6 @@ export const caseStudies: CaseStudy[] = [
     slug: "hourweft",
     title: "Hourweft",
     subtitle: "Work-log & timesheet platform",
-    status: "Shipped",
     tech: [
       "Next.js 16",
       "React 19",
@@ -272,7 +268,6 @@ export const caseStudies: CaseStudy[] = [
     slug: "lumina",
     title: "Lumina",
     subtitle: "Full-stack AI chat assistant",
-    status: "Shipped",
     tech: [
       "React 18",
       "TypeScript",
@@ -372,7 +367,6 @@ export const caseStudies: CaseStudy[] = [
     slug: "supportiq",
     title: "SupportIQ",
     subtitle: "AI customer support platform",
-    status: "Shipped",
     tech: [
       "Next.js 16",
       "React 19",

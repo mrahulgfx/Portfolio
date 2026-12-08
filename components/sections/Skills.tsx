@@ -12,7 +12,7 @@ export default function Skills() {
           label="Skills"
           meta="The toolkit"
           title="Tools I ship with."
-          lede="Grouped by what I use them for. AI is what I'm building toward next."
+          lede="Grouped by what I use them for. AI comes second because I ship LLM features at work and in my own projects."
         />
 
         {/* One list, grouped by space and rules instead of a grid of identical cards. */}
@@ -25,9 +25,6 @@ export default function Skills() {
             >
               <dt className="flex items-baseline gap-3">
                 <span className="font-display text-xl font-semibold tracking-[-0.02em] text-ink">{group.title}</span>
-                {group.tag && (
-                  <span className="kicker rounded-full bg-lime px-2 py-0.5 text-2xs text-teal">Exploring</span>
-                )}
               </dt>
               <dd className="min-w-0">
                 {group.desc && <p className="mb-4 text-sm text-muted">{group.desc}</p>}

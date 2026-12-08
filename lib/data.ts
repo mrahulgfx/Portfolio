@@ -131,7 +131,6 @@ export type Project = {
   subtitle: string;
   desc: string;
   status: "live" | "design";
-  statusLabel: string;
   /** Older work: listed under "Earlier work" on /projects, hidden on the homepage. */
   archived?: boolean;
   tech: { label: string; kind?: "react" | "node" | "db" | "muted" }[];
@@ -139,6 +138,8 @@ export type Project = {
   actions?: { label: string; href: string; primary?: boolean }[];
   caseStudy?: string;
   note?: string;
+  /** Tests and CI, only for repos that have both. Numbers come from the latest CI run, never estimated. */
+  checks?: string;
   /**
    * TODO: add a real screenshot under /public/projects/<name>.png to replace
    * the placeholder mockup. When present, ProjectScreen renders it instead.
@@ -146,6 +147,10 @@ export type Project = {
   image?: string;
   mockup: "cinepulse" | "pharmacy" | "worktrack" | "gemini" | "chatbot";
 };
+
+/** Badge text: "Live" when a demo is deployed, otherwise "Code". It only names links that exist. */
+export const linkLabel = (p: Project) =>
+  p.actions?.some((a) => a.label === "Live Demo") ? "Live" : "Code";
 
 export const projects: Project[] = [
   {
@@ -155,7 +160,6 @@ export const projects: Project[] = [
     desc:
       "One script tag adds an AI support assistant to any website. It answers from your own docs with cited sources (pgvector + full-text hybrid search), triages every conversation with an LLM, hands off to a human when needed, and gives the team an inbox with an AI copilot and analytics.",
     status: "live",
-    statusLabel: "Live",
     tech: [
       { label: "Next.js 16", kind: "react" },
       { label: "React 19", kind: "react" },
@@ -175,6 +179,8 @@ export const projects: Project[] = [
       { label: "Source", href: "https://github.com/mrahulgfx/SupportIQ" },
     ],
     caseStudy: "supportiq",
+    // Vitest output of CI run 45549782478 on main (ed1df28), 2026-11-25. Recount when tests change.
+    checks: "35 tests · CI runs lint, typecheck, tests and build on every push",
     // Real screenshot of the live landing page, 2026-12-08.
     image: "/projects/supportiq.webp",
     mockup: "chatbot",
@@ -186,9 +192,7 @@ export const projects: Project[] = [
     desc:
       "A full-stack timesheet app: log daily work against projects, review it in day, week and month views, import existing Excel/PDF timesheets with an editable preview, and export formatted reports — Next.js over an Express and PostgreSQL API.",
     status: "live",
-    // Not deployed yet (README, 2026-11-19), so only the Source action is shown.
-    // TODO: add a Live Demo action once it's deployed.
-    statusLabel: "Shipped",
+    // Not deployed yet (README, 2026-11-19): no Live Demo, so its badge reads "Code".
     tech: [
       { label: "Next.js 16", kind: "react" },
       { label: "Express 5", kind: "node" },
@@ -212,7 +216,6 @@ export const projects: Project[] = [
     desc:
       "An AI assistant on Google's Gemini API with streaming answers, saved and searchable conversations, web search with citations, and image generation — React over an Express and Postgres backend.",
     status: "live",
-    statusLabel: "Live",
     tech: [
       { label: "React 18", kind: "react" },
       { label: "Express", kind: "node" },
@@ -235,7 +238,6 @@ export const projects: Project[] = [
     subtitle: "Movie discovery & watchlist platform",
     desc: "A full-stack platform for discovering movies, managing watchlists, tracking viewing activity, and analysing personal viewing habits — four watchlist states, star ratings, and an analytics dashboard over a normalised PostgreSQL schema.",
     status: "live",
-    statusLabel: "Production",
     tech: [
       { label: "React 19", kind: "react" },
       { label: "Express 5", kind: "node" },
@@ -265,7 +267,6 @@ export const projects: Project[] = [
     subtitle: "Online pharmacy storefront",
     desc: "Category-driven pharmacy platform with medicine catalog, cart management via React Context, pincode serviceability check, and JWT-secured authentication.",
     status: "live",
-    statusLabel: "Live",
     tech: [
       { label: "React", kind: "react" },
       { label: "Express", kind: "node" },
@@ -283,12 +284,17 @@ export const projects: Project[] = [
   },
 ];
 
-// Grouped by capability. Every tag here is one already listed before the regroup.
+// Grouped by capability.
 export const skills = [
   {
     title: "Frontend",
     desc: "Production UIs in React and Next.js, typed end to end.",
     tags: ["React.js", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS"],
+  },
+  {
+    title: "AI",
+    desc: "LLM features in real products: an enterprise GenAI chatbot at Aptus, cited RAG answers and LLM triage in SupportIQ, streaming Gemini chat in Lumina.",
+    tags: ["Gemini API", "OpenAI API", "OpenRouter API", "Chatbot interfaces", "Vector search", "RAG patterns"],
   },
   {
     title: "Backend & APIs",
@@ -309,12 +315,6 @@ export const skills = [
     title: "Testing",
     desc: "Unit, E2E, and CI pipelines that keep refactors safe.",
     tags: ["Jest", "Playwright", "Vitest", "SonarQube"],
-  },
-  {
-    title: "AI",
-    tag: "exploring",
-    desc: "LLM interfaces, retrieval-augmented features, and data-driven products.",
-    tags: ["Gemini API", "OpenAI API", "Chatbot interfaces", "Vector search", "RAG patterns"],
   },
 ];
 

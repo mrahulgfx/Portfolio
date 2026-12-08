@@ -10,9 +10,9 @@ import {
   FaGithub as Github,
 } from "react-icons/fa";
 import { caseStudies, getCaseStudy, type CaseStudy } from "@/lib/caseStudies";
-import { projects } from "@/lib/data";
+import { linkLabel, projects } from "@/lib/data";
 import Tag from "@/components/ui/Tag";
-import { ProjectScreen } from "@/components/sections/Projects";
+import { ChecksLine, ProjectScreen } from "@/components/sections/Projects";
 
 export const dynamicParams = false;
 
@@ -193,7 +193,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
               {String(position + 1).padStart(2, "0")} / {String(ordered.length).padStart(2, "0")}
             </span>
             <Tag size="sm" variant={design ? "muted" : "accent"}>
-              {cs.status}
+              {design ? "In design" : project ? linkLabel(project) : "Code"}
             </Tag>
           </div>
 
@@ -214,6 +214,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
               </Tag>
             ))}
           </div>
+          {project && <ChecksLine project={project} className="mt-4" />}
 
           <div className="mt-8">
             <LinkButtons cs={cs} />

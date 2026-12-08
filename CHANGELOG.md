@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-08 — Review fixes
+
+| What | Where | File |
+|---|---|---|
+| Project badges say "Live" when a demo is deployed and "Code" otherwise (they said Live, Shipped or Production) | Home, /projects, case studies | `lib/data.ts`, `lib/caseStudies.ts`, `components/sections/Projects.tsx`, `app/(site)/projects/[slug]/page.tsx` |
+| Same project count everywhere: "4 projects" on home, "4 projects · 1 earlier" on /projects | Home, /projects | `components/sections/Projects.tsx`, `app/(site)/projects/page.tsx` |
+| The All/Shipped filter is hidden until a project is in design (both tabs listed the same projects) | /projects | `app/(site)/projects/page.tsx` |
+| Section numbers run 01–06 (they jumped from 04 to 06) | About, Contact | `components/sections/About.tsx`, `components/sections/Contact.tsx` |
+| Removed "Hover a row for a look" (it showed on phones too) | Home projects | `components/sections/Projects.tsx` |
+| Removed the "At a glance" panel, which repeated the hero stats; the timeline now uses the full width | Experience | `components/sections/Experience.tsx` |
+| AI is no longer marked "Exploring": it comes second in Skills and lists real AI work | Skills | `lib/data.ts`, `components/sections/Skills.tsx` |
+| SupportIQ shows "35 tests · CI runs lint, typecheck, tests and build on every push", the count from its latest CI run. No other repo has CI, so no other project shows the line | Home, /projects, SupportIQ case study | `lib/data.ts`, `components/sections/Projects.tsx` |
+
 ## 2026-12-08 — Real project screenshots
 
 | What | Where | File |

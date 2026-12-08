@@ -74,7 +74,7 @@ export default function Contact() {
       <div className="band-dark relative overflow-hidden rounded-2xl py-24 max-sm:py-16 sm:rounded-3xl">
       <div className="shell relative">
         <SectionHead
-          index="07"
+          index="06"
           label="Contact"
           meta={
             <span className="inline-flex items-center gap-2">

@@ -11,10 +11,11 @@ import {
   useSpring,
 } from "framer-motion";
 import { FaArrowRight, FaExternalLinkAlt, FaGithub } from "react-icons/fa";
+import { FiCheckCircle } from "react-icons/fi";
 import SectionHead from "@/components/ui/SectionHead";
 import Tag from "@/components/ui/Tag";
 import { Reveal } from "@/components/ui/Reveal";
-import { projects, type Project } from "@/lib/data";
+import { linkLabel, projects, type Project } from "@/lib/data";
 
 // The homepage shows current work only; archived projects live on /projects.
 const current = projects.filter((p) => !p.archived);
@@ -145,6 +146,16 @@ const mockups = {
 const ease =
   "transition-[border-color,background-color,color,transform,box-shadow] duration-250 ease-[cubic-bezier(.25,.8,.25,1)]";
 
+export function ChecksLine({ project, className = "" }: { project: Project; className?: string }) {
+  if (!project.checks) return null;
+  return (
+    <p className={`kicker flex items-start gap-2 text-2xs leading-relaxed text-muted ${className}`}>
+      <FiCheckCircle size={12} aria-hidden className="mt-[3px] shrink-0 text-accent-strong" />
+      {project.checks}
+    </p>
+  );
+}
+
 export function StatusBadge({
   project,
   className = "",
@@ -152,7 +163,8 @@ export function StatusBadge({
   project: Project;
   className?: string;
 }) {
-  const live = project.status === "live";
+  const label = linkLabel(project);
+  const live = label === "Live";
   return (
     <span
       className={`kicker inline-flex items-center gap-2 ${
@@ -165,7 +177,7 @@ export function StatusBadge({
           live ? "bg-lime shadow-[0_0_0_3px_rgba(185,241,47,0.25)]" : "border border-faint"
         }`}
       />
-      {project.statusLabel}
+      {label}
     </span>
   );
 }
@@ -392,6 +404,7 @@ function ProjectIndex() {
                       </li>
                     ))}
                   </ul>
+                  <ChecksLine project={p} className="mt-3 transition-colors duration-250 lg:group-hover:text-teal/80" />
                 </div>
 
                 <div className="flex items-center justify-between gap-3 lg:flex-col lg:items-end">
@@ -438,7 +451,6 @@ function ProjectIndex() {
 }
 
 export default function Projects() {
-  const live = current.filter((p) => p.status === "live").length;
   const design = current.filter((p) => p.status === "design").length;
   return (
     <section id="projects" className="px-3 sm:px-4">
@@ -447,9 +459,9 @@ export default function Projects() {
           <SectionHead
             index="02"
             label="Projects"
-            meta={`${live} shipped${design ? ` · ${design} in design` : ""}`}
+            meta={`${current.length} projects${design ? ` · ${design} in design` : ""}`}
             title="Things I've engineered."
-            lede="Full-stack applications from data model to interface, including AI products. Hover a row for a look; open one for the full case study."
+            lede="Full-stack applications from data model to interface, including AI products. Open one for the full case study."
           />
 
           <ProjectIndex />
