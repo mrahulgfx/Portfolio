@@ -467,6 +467,8 @@ export const caseStudies: CaseStudy[] = [
     ],
     links: [
       { label: "Live Demo", href: "https://support-chat-iq.vercel.app" },
+      // The login page fills in the public demo account.
+      { label: "Demo Dashboard", href: "https://support-chat-iq.vercel.app/login?demo=1" },
       { label: "Source Code", href: "https://github.com/mrahulgfx/SupportIQ" },
     ],
   },
