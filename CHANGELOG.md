@@ -7,7 +7,7 @@
 | SupportIQ: placeholder mockup replaced with a real screenshot of the live landing page (1600×1000) | Home projects, /projects, SupportIQ case study | `public/projects/supportiq.webp`, `lib/data.ts` |
 | Hourweft: placeholder mockup replaced with a real dashboard screenshot, from the repo running locally with a sample week of entries (Dec 2–8) | Home projects, /projects, Hourweft case study | `public/projects/hourweft.webp`, `lib/data.ts` |
 | Pharvia: old MediCart screenshot replaced with the live storefront at pharvia-med.vercel.app | Home projects, /projects, Pharvia case study | `public/projects/pharvia.webp` (replaces `medicart.webp`), `lib/data.ts` |
-| CinePulse: recaptured from the live site (its design had changed) | Home projects, /projects, CinePulse case study | `public/projects/cinepulse.webp` |
+| CinePulse: recaptured from the live site (its design had changed) | Home projects, /projects, CinePulse case study | `public/projects/cinepulse-2026-12.webp` (new filename so cached copies of the old image are not served) |
 | Lumina: checked against the live site, still correct | — | none |
 | Real screenshots fill their container edge to edge (no padded frame); drawn mockups keep the frame | Home projects, /projects, case studies | `components/sections/Projects.tsx` |
 | Featured project on /projects: screenshot spans the full card width above the text (it left a blank gap beside the text column) | /projects | `app/(site)/projects/page.tsx` |

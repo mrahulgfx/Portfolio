@@ -254,7 +254,7 @@ export const projects: Project[] = [
     // TODO: add a Source action once the repo is public
     caseStudy: "cinepulse",
     // Real screenshot of the live sign-in page (the catalogue needs an account), 2026-12-08.
-    image: "/projects/cinepulse.webp",
+    image: "/projects/cinepulse-2026-12.webp",
     mockup: "cinepulse",
   },
   {
