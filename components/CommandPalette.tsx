@@ -175,8 +175,11 @@ export default function CommandPalette() {
                 placeholder="Type a command or jump to…"
                 autoComplete="off"
                 role="combobox"
-                aria-expanded="true"
+                aria-label="Search commands"
+                aria-autocomplete="list"
+                aria-expanded={results.length > 0}
                 aria-controls="palette-list"
+                aria-activedescendant={results[active] ? `palette-option-${active}` : undefined}
                 className="flex-1 border-none bg-none text-base text-ink focus:outline-none"
                 style={{ background: "transparent" }}
               />
@@ -185,19 +188,29 @@ export default function CommandPalette() {
               </kbd>
             </div>
 
+            {results.length === 0 && (
+              <p role="status" className="px-5 py-5 text-center text-sm text-faint">
+                No matching commands
+              </p>
+            )}
             <ul
               ref={listRef}
               id="palette-list"
               role="listbox"
-              className="grid max-h-80 gap-0.5 overflow-y-auto p-2"
+              aria-label="Commands"
+              className="grid max-h-80 gap-0.5 overflow-y-auto p-2 empty:hidden"
             >
-              {results.length === 0 && (
-                <li className="px-5 py-5 text-center text-sm text-faint">No matching commands</li>
-              )}
               {results.map((c, i) => (
-                <li key={c.label} role="option" aria-selected={i === active}>
+                <li
+                  key={c.label}
+                  id={`palette-option-${i}`}
+                  role="option"
+                  aria-selected={i === active}
+                >
+                  {/* Focus stays in the input (combobox pattern); the button is for pointer use. */}
                   <button
                     type="button"
+                    tabIndex={-1}
                     onClick={() => run(c)}
                     onMouseEnter={() => setActive(i)}
                     className={`flex w-full items-center justify-between gap-3 rounded-lg px-3.5 py-2.5 text-left transition-colors ${
