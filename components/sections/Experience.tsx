@@ -19,7 +19,7 @@ export default function Experience() {
             </span>
           }
           title="Where I've built things."
-          lede="Production full-stack engineering at Aptus Data Labs — built on earlier courses in web development and core Java."
+          lede="Production work at Aptus Data Labs, most of it on the front end."
         />
 
         <ExperienceTimeline />

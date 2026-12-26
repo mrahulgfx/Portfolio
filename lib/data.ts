@@ -14,7 +14,7 @@ export const profile = {
   blog: "https://effortlesswithrahul.hashnode.dev/",
   siteUrl: "https://www.mrahuls.in/",
   tagline: "Building products from architecture to deployment.",
-  lede: "Software Engineer with 1.8 years building enterprise apps, AI-powered products and reliable full-stack systems.",
+  lede: "Software Engineer with 1.8 years of experience, most of it on the front end. I start with what people see and build back to the API.",
   heroChips: ["React.js", "Node.js", "TypeScript", "PostgreSQL", "Python"],
   availability: {
     open: true,
@@ -31,7 +31,7 @@ export const navLinks = [
 ] as const;
 
 export const about = {
-  title: "Engineering across the full stack.",
+  title: "I start from the screen.",
   lede: "I'm a Software Engineer with 1.8 years of experience building enterprise web applications with React, Next.js and TypeScript — most recently at Aptus Data Labs.",
   paragraphs: [
     "At Aptus I shipped a production GenAI chatbot and an audit & compliance platform: reusable UI components, role-based access control, REST API integration, framework migrations, and end-to-end testing with Jest and Playwright — with CI/CD via GitHub Actions and Docker.",
@@ -65,7 +65,7 @@ export const experience: Job[] = [
       { title: "Full Stack Engineer", when: "Jul – Oct 2026" },
     ],
     points: [
-      "One of two core frontend developers on an enterprise GenAI chatbot — carried it from first version to production.",
+      "Helped take an enterprise GenAI chatbot from first version to production, mostly on the front end.",
       "Built core chat features: conversation workspace, search, file upload, model selection, and voice input with live transcription.",
       "Built a mobile-responsive admin and analytics dashboard for managing users, roles, permissions, and agents.",
       "Set up the frontend architecture for an audit & compliance platform and co-developed Planning, Assignments, Programs, Controls and Execution with multi-level approval workflows.",
@@ -363,5 +363,5 @@ export const githubOfflineHomepages = new Set<string>();
 
 export const contact = {
   title: "Let's build something useful.",
-  lede: "Hiring for a software or full-stack role? I can join immediately, on-site, hybrid or remote. Email is the fastest way to reach me.",
+  lede: "Hiring a software engineer? I can join immediately, on-site, hybrid or remote. Email is the fastest way to reach me.",
 };

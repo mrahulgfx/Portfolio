@@ -13,7 +13,7 @@ import FlipFadeText from "@/components/vengeance/FlipFadeText";
 import LogoSlider from "@/components/vengeance/LogoSlider";
 import HeroVisual from "./HeroVisual";
 
-const ROLES = ["full-stack products", "REST APIs & backends", "AI-powered features", "enterprise platforms"];
+const ROLES = ["everyday interfaces", "AI chat apps", "web and mobile apps", "the APIs behind them"];
 
 /** Rahul's local time (IST), client-only to avoid a hydration mismatch. */
 function useIST() {

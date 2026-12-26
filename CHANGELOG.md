@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-26 — Front end first in the wording
+
+| What | Where | File |
+|---|---|---|
+| Hero, About and Contact text lead with front-end work; the rotating hero lines stay on one line | Home | `components/sections/Hero.tsx`, `lib/data.ts` |
+| "One of two core frontend developers" removed; Experience intro says most of the work was front end. Job titles and project descriptions unchanged | Experience | `lib/data.ts`, `components/sections/Experience.tsx` |
+
 ## 2026-12-26 — One Software Engineer résumé
 
 | What | Where | File |
