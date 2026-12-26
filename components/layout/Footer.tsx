@@ -102,7 +102,7 @@ export default function Footer() {
                 {profile.name}
                 <span className="text-ink">.</span>
               </p>
-              <p className="mt-1 text-base text-ink-2">{profile.roleLong}</p>
+              <p className="mt-1 text-base text-ink-2">{profile.role}</p>
               <p className="mt-4 max-w-[36ch] text-sm leading-relaxed text-muted">
                 {profile.tagline}
               </p>

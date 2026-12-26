@@ -5,6 +5,7 @@
 | What | Where | File |
 |---|---|---|
 | Résumé replaced with the Software Engineer version (web, mobile, desktop); the old PDF link redirects to it | `/resume`, all résumé buttons | `public/Rahul_Mishra_Software_Engineer.pdf` (replaces `Rahul_Mishra_Full_Stack_Developer.pdf`), `next.config.ts` |
+| Title is "Software Engineer" everywhere (it said Full-Stack Software Engineer or Full Stack Developer); past job titles and project descriptions unchanged | Browser tab, hero intro, footer | `lib/data.ts`, `app/layout.tsx`, `components/layout/Footer.tsx` |
 
 ## 2026-12-08 — Review fixes
 

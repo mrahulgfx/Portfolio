@@ -3,8 +3,6 @@ export const profile = {
   firstName: "Rahul",
   lastName: "Mishra",
   role: "Software Engineer",
-  roleLong: "Software Engineer · Full Stack Developer",
-  eyebrow: "Software Engineer · Full Stack Developer",
   location: "Rourkela, Odisha · IN",
   experienceYears: "1.8",
   workModes: "On-site, hybrid & remote",
@@ -16,7 +14,7 @@ export const profile = {
   blog: "https://effortlesswithrahul.hashnode.dev/",
   siteUrl: "https://www.mrahuls.in/",
   tagline: "Building products from architecture to deployment.",
-  lede: "Full-Stack Software Engineer with 1.8 years building enterprise apps, AI-powered products and reliable full-stack systems.",
+  lede: "Software Engineer with 1.8 years building enterprise apps, AI-powered products and reliable full-stack systems.",
   heroChips: ["React.js", "Node.js", "TypeScript", "PostgreSQL", "Python"],
   availability: {
     open: true,

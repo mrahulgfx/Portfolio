@@ -28,7 +28,7 @@ const jbmono = JetBrains_Mono({
   preload: false,
 });
 
-const title = `${profile.name} — Full-Stack Software Engineer`;
+const title = `${profile.name} — Software Engineer`;
 const description = `${profile.lede} React, Next.js, Node.js, TypeScript, PostgreSQL. Open to software engineering roles.`;
 
 export const metadata: Metadata = {
