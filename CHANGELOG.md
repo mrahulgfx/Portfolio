@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-26 — One Software Engineer résumé
+
+| What | Where | File |
+|---|---|---|
+| Résumé replaced with the Software Engineer version (web, mobile, desktop); the old PDF link redirects to it | `/resume`, all résumé buttons | `public/Rahul_Mishra_Software_Engineer.pdf` (replaces `Rahul_Mishra_Full_Stack_Developer.pdf`), `next.config.ts` |
+
 ## 2026-12-08 — Review fixes
 
 | What | Where | File |
